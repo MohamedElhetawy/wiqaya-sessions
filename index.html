@@ -340,6 +340,8 @@ body.has-tts .wq-tts { display: inline-flex; }
     .wq-sp { padding: 0 8px; }
 }
 
+.wq-cnt { font-weight: 700; font-size: 14px; color: rgba(246, 241, 236, .88); margin-inline-end: 2px; }
+
 /* standalone shell */
 html, body { background: #100e0c; margin: 0; }
 body { color: #f6f1ec; }
@@ -470,7 +472,7 @@ body { color: #f6f1ec; }
         var done = DATA.reduce(function (a, s) { return a + doneCount(s.id, s.stations.length); }, 0);
         var pct = TOTAL ? Math.round((done / TOTAL) * 100) : 0;
         var h = '<section class="wq-hero"><div class="wq-hero-row"><div>';
-        h += '<div class="wq-hero-num">' + ar(done) + ' <span>من ' + ar(TOTAL) + ' محطة</span></div>';
+        h += '<div class="wq-hero-num">' + done + ' <span>من ' + TOTAL + ' محطة</span></div>';
         h += '<div class="wq-hero-sub">خلصت ' + ar(pct) + '٪ من الكتاب</div></div>';
         h += '<div class="wq-ring" style="--pct:' + pct + '" aria-hidden="true"><span>' + ar(pct) + '٪</span></div></div>';
         h += bar(done, TOTAL) + '</section><div class="wq-list">';
@@ -478,7 +480,7 @@ body { color: #f6f1ec; }
             var n = s.stations.length, d = doneCount(s.id, n), p = n ? Math.round((d / n) * 100) : 0;
             h += '<a class="wq-srow" href="#/' + s.id + '"><span class="wq-snum">' + (s.label || ar(s.n)) + '</span>';
             h += '<span class="wq-smain"><span class="wq-stopic">' + esc(s.topic) + '</span>';
-            h += '<span class="wq-smeta">' + (s.start ? 'ص' + ar(s.start) + '–' + ar(s.end) + ' · ' : '') + '<b class="wq-cnt">' + ar(n) + '</b> ' + (n >= 3 && n <= 10 ? 'محطات' : 'محطة') + '</span>';
+            h += '<span class="wq-smeta">' + (s.start ? 'ص' + ar(s.start) + '–' + ar(s.end) + ' · ' : '') + '<b class="wq-cnt">' + n + '</b> ' + (n >= 3 && n <= 10 ? 'محطات' : 'محطة') + '</span>';
             h += bar(d, n) + '</span>';
             h += '<span class="wq-spct' + (d === n ? ' is-full' : '') + '">' + (d ? ar(p) + '٪' : 'لسه') + '</span></a>';
         });
