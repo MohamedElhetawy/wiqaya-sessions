@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>النيماتودا والأمراض غير الطفيلية: 29 سؤال</title>
+<style>
+:root{--ink:#231f1c;--ink2:#6b635c;--hair:#e2dcd4;--page:#faf7f2;--ok:#1b6b3d;--bad:#8d2323;--flag:#8a5a12}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:21px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 12px;line-height:1.6}
+.bar{display:flex;flex-direction:column;gap:9px;padding-bottom:12px;border-bottom:1px solid var(--hair);margin-bottom:16px}
+.counts{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.counts b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.chip:disabled{opacity:.4}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.num{font-size:13px;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(190,120,20,.14);color:var(--flag)}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px}
+.tag.ok{background:rgba(30,130,70,.14);color:var(--ok)}
+.tag.bad{background:rgba(170,40,40,.14);color:var(--bad)}
+.qtext{font-size:17px;line-height:1.8;margin:0 0 14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.opt{text-align:right;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;cursor:pointer;min-height:52px}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.right{border-color:var(--ok);background:rgba(30,130,70,.10)}
+.opt.wrong{border-color:var(--bad);background:rgba(170,40,40,.10)}
+.opt .why{display:block;margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.opt.right .why{color:#175c34}
+.opt.wrong .why{color:#7d2020}
+.main{width:100%;min-height:54px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--page);font:inherit;font-size:16px;cursor:pointer}
+.marks{display:flex;gap:10px;margin-top:6px}
+.mark{flex:1;min-height:50px;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;background:transparent;border:1px solid var(--hair)}
+.mark.ok{border-color:var(--ok);color:var(--ok)}
+.mark.bad{border-color:var(--bad);color:var(--bad)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.empty{padding:24px 0;color:var(--ink2);font-size:15px}
+.foot{margin-top:26px;font-size:12px;color:var(--ink2);line-height:1.7;border-top:1px solid var(--hair);padding-top:12px}
+.progress{font-size:13px;color:var(--ink2);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>النيماتودا والأمراض غير الطفيلية: 29 سؤال</h1>
+  <p class="sub">من S15 ص١٩٨–٢٠٩: النيماتودا وخسائرها وأعراضها وأمراضها، ثم الأمراض غير الطفيلية ونقص العناصر. اختر إجابتك، اعرض الإجابة، واقرا ليه كل اختيار صح أو غلط.</p>
+  <div class="bar">
+    <div class="counts" id="counts"></div>
+    <div class="chips" id="filters"></div>
+    <div class="chips">
+      <button class="chip" id="shuffle" type="button">خلط</button>
+      <button class="chip" id="reset" type="button">من الأول</button>
+    </div>
+  </div>
+  <div id="card"></div>
+  <p class="foot">الأسئلة والإجابات من ملخص الجلسة 15 بس (ص١٩٨–٢٠٩). أي حاجة معلّمة «مراجعة» محتاجة نظرة منك قبل ما تعتمدها.</p>
+</div>
+<script>
+var Q = [{"n": 1, "q": "نقص المحصول بسبب النيماتودا ممكن يوصل من ١٠ لـ٣٠٪، والخسائر في الولايات المتحدة بتوصل ٢٥٠ لـ٥٠٠ مليون دولار", "opts": [{"t": "صح", "ok": true, "why": "صح — الأرقام دي بالنص في ص١٩٨ مع مليون جنيه استرليني في إنجلترا."}, {"t": "خطأ", "ok": false, "why": "غلط — الكتاب بيذكر النسب والأرقام دي صريح."}], "f": []}, {"n": 2, "q": "نيماتودا تعقد الجذور بتعمل عقد وأورام على الجذور نتيجة…", "opts": [{"t": "تضخم الخلايا وتكوين خلايا عملاقة (Giant cells)", "ok": true, "why": "صح — تضخم خلايا الجذر وتكوين الخلايا العملاقة هو المذكور لميلويدوجين."}, {"t": "اندماج الخلايا في مدمج خلوي (سينوسيتي)", "ok": false, "why": "غلط — المدمج الخلوي وصف ميسليوم الفطريات البيضية، مش عقد النيماتودا."}, {"t": "موت الأنسجة وتحللها بفعل أحياء التربة", "ok": false, "why": "غلط — ده التعفن، وهو عرض تاني مش تكوين العقد."}, {"t": "نمو هيفات فطرية داخل أنسجة الجذر", "ok": false, "why": "غلط — العقد ناتجة عن النيماتودا نفسها، مش عن فطر مصاحب."}], "f": []}, {"n": 3, "q": "الرمح (الستايلت) هو إبرة الفم اللي بتثقب بيها النيماتودا النبات، وبيتصل ببصلة بلعومية عضلية بتشتغل كمضخة", "opts": [{"t": "صح", "ok": true, "why": "صح — الرمح في الرأس وبيتصل ببصلة بلعومية عضلية تسحب العصارة، وجنبها غدة هضمية."}, {"t": "خطأ", "ok": false, "why": "غلط — ده وصف التركيب العام في ص١٩٩ بالنص."}], "f": []}, {"n": 4, "q": "أنهي رتبة فيها أنواع النيماتودا اللي بتنقل الفيروسات؟", "opts": [{"t": "دوريلايميدا", "ok": true, "why": "صح — الكتاب بيقول أنواع نقل الفيروسات في دوريلايميدا."}, {"t": "تايلنكيدا", "ok": false, "why": "غلط — دي اللي فيها معظم الأنواع الرمحبة، مش ناقلات الفيروسات."}, {"t": "هتيروديريدا", "ok": false, "why": "غلط — الجنس هتيروديرا نيماتودا توصيل بحويصلات، ومفيش رتبة بالاسم ده في النص."}, {"t": "ميلويدوجينيدا", "ok": false, "why": "غلط — ميلويدوجين جنس تعقد جذور، والاسم ده مش رتبة في الكتاب."}], "f": []}, {"n": 5, "q": "أي جنس من النيماتودا الخارجية التطفل بينقل الأمراض الفيروسية؟", "opts": [{"t": "زيفينيمي", "ok": true, "why": "صح — زيفينيمي ولونجيدورس وتريكودورس من الخارجية التطفل الناقلة للفيروسات."}, {"t": "ميلويدوجين", "ok": false, "why": "غلط — ده تعقد الجذور، وبيتغذى داخليا على خلايا عملاقة."}, {"t": "هتيروديرا", "ok": false, "why": "غلط — ده نيماتودا التوصيل بحويصلات، وأمراضها فطرية مصاحبة."}, {"t": "أنجينا", "ok": false, "why": "غلط — ده بيعمل ثآليل في الحشائش ومحاصيل الحبوب."}], "f": []}, {"n": 6, "q": "النيماتودا بتحدد أنواع النباتات في الدورة الزراعية، فالطماطم ممكن تتزرع مرة كل…", "opts": [{"t": "٣ سنين", "ok": true, "why": "صح — الكتاب بيدي الطماطم مرة كل ٣ سنين كمثال على تحديد الدورة."}, {"t": "سنة", "ok": false, "why": "غلط — سنة واحدة مش كفاية، وده سبب الخسارة اللي الكتاب بيحذر منه."}, {"t": "٥ سنين", "ok": false, "why": "غلط — الرقم المذكور ٣ سنين مش ٥."}, {"t": "٧ سنين", "ok": false, "why": "غلط — مش مذكور في النص."}], "f": []}, {"n": 7, "q": "موت البراعم والقمة النامية بيعمل نباتات «عمياء» (Blind plants) في الشليك والقطن، والمسبب…", "opts": [{"t": "أبيلينكويدس فراجاريا في الشليك وأبيلينكوس براتينسيس في القطن", "ok": true, "why": "صح — دي الأجناس اللي الكتاب بيسميها لموت البراعم في المحصولين."}, {"t": "هتيروديرا في الشليك وميلويدوجين في القطن", "ok": false, "why": "غلط — هتيروديرا حويصلات وميلويدوجين عقد، ومش دول سبب موت البراعم."}, {"t": "ديتيلنكس في الشليك وزيفينيمي في القطن", "ok": false, "why": "غلط — ديتيلنكس بتعمل عقد وتعقد، وزيفينيمي بتغير لون الجذور."}, {"t": "هيرشمانيلا في الشليك ورادوفولس في القطن", "ok": false, "why": "غلط — دول تقرح وموت أنسجة في الجذور، مش موت براعم."}], "f": []}, {"n": 8, "q": "حويصلات على جذور ودرنات البطاطس والبنجر، وفي الحقل بتبان كحزم نباتات متقزمة شاحبة تصفر وتذبل — دي صفة…", "opts": [{"t": "نيماتودا التوصيل، هتيروديرا", "ok": true, "why": "صح — الحويصلات على الجذور والدرنات هي علامة هتيروديرا، وخسائرها فادحة في البطاطس والبنجر."}, {"t": "نيماتودا تعقد الجذور، ميلويدوجين", "ok": false, "why": "غلط — ميلويدوجين بتعمل عقد وأورام، مش حويصلات."}, {"t": "نيماتودا الحفر، هيرشمانيلا", "ok": false, "why": "غلط — هيرشمانيلا بتقرح ريزوم الموز وتعمل التدهور المنتشر في الموالح."}, {"t": "نيماتودا الخوازة، زيفينيمي", "ok": false, "why": "غلط — دي بتتغذى خارجيا وتغير لون الجذور، وملهاش حويصلات."}], "f": []}, {"n": 9, "q": "تقرح ريزوم الموز والتدهور المنتشر في الموالح بيرتبطوا بجنس…", "opts": [{"t": "هيرشمانيلا", "ok": true, "why": "صح — هيرشمانيلا الحافرة، وبتترافق مع فيوزاريوم أوكسيبورم في الموز."}, {"t": "أبيلينكويدس", "ok": false, "why": "غلط — ده مسؤول عن التجعد الربيعي والتنقيط في الشليك."}, {"t": "براتيلنكس", "ok": false, "why": "غلط — براتيلنكس بيعمل تقرحات وتفرع جذور زائد، مش تقرح الريزوم."}, {"t": "أنجينا", "ok": false, "why": "غلط — أنجينا بتعمل ثآليل في الحشائش والحبوب."}], "f": []}, {"n": 10, "q": "مرض التنقيط في الشليك بيحصل لما النيماتودا تنقل للقمة النامية بكتيريا…", "opts": [{"t": "كورينوباكتريوم فاسينس", "ok": true, "why": "صح — أبيلينكويدس فراجاريا بتحمل البكتيريا دي للمنطقة الميرستيمية للتاج."}, {"t": "فيوزاريوم أوكسيبورم", "ok": false, "why": "غلط — دي بترافق هيرشمانيلا في تقرح ريزوم الموز."}, {"t": "فيرتسيليوم داهاليا", "ok": false, "why": "غلط — دي بترافق هتيروديرا في البطاطس."}, {"t": "إروينيا أميلوفورا", "ok": false, "why": "غلط — دي مش مذكورة في الجلسة."}], "f": []}, {"n": 11, "q": "ابيضاض القمة في الأرز: مساحات بيضاء أو صفراء طولها من ٢ لـ٥ ملليمتر على قمم الأوراق بتتحول للبني بموت الأنسجة", "opts": [{"t": "صح", "ok": true, "why": "صح — دي أعراضه في الأصناف القابلة للإصابة، ومعاها تقزم وسنابل قصيرة قليلة العدد."}, {"t": "خطأ", "ok": false, "why": "غلط — الوصف مطابق للنص في ص٢٠٤."}], "f": []}, {"n": 12, "q": "تفرع الجذور الزائد اللي بيشبه الجذر الذقن سببه أنواع زي…", "opts": [{"t": "هتيروديرا وميلويدوجين وبراتيلنكس وفاكوبس", "ok": true, "why": "صح — جذور جانبية وشعرية بجوار الإصابة وتتصاب أطرافها من جديد فيتكرر التفرع."}, {"t": "زيفينيمي ولونجيدورس وتريكودورس", "ok": false, "why": "غلط — دول ناقلات فيروسات خارجية التطفل، وأعراضهم تغير لون الجذور."}, {"t": "أنجينا وأبيلينكويدس", "ok": false, "why": "غلط — دول بيعملوا ثآليل وموت براعم فوق سطح التربة."}, {"t": "رادوفولس وهيرشمانيلا", "ok": false, "why": "غلط — دول تقرحات وموت أنسجة، مش تفرع زائد."}], "f": []}, {"n": 13, "q": "تقرحات الجذور اللي بتسيب جروح مفتوحة معرضة لتلوث فطريات وبكتيريا التربة سببها تغذية…", "opts": [{"t": "رادوفولس وبراتيلنكس على خلايا البشرة", "ok": true, "why": "صح — بتتغذى على خلايا البشرة فتموت وتتكون جروح مفتوحة."}, {"t": "زيفينيمي على الخلايا السطحية", "ok": false, "why": "غلط — دي بتعمل تلف وتغير لون الجذور، ومش تقرحات مفتوحة."}, {"t": "ميلويدوجين على الخلايا العملاقة", "ok": false, "why": "غلط — دي بتعمل عقد وأورام."}, {"t": "أبيلينكويدس على القمة النامية", "ok": false, "why": "غلط — دي بتوقف نمو القمة وتغير لونها للبني."}], "f": []}, {"n": 14, "q": "فتحة المجمع في النيماتودا بتوجد في…", "opts": [{"t": "الذكر، أما الأنثى ففتحتها فتحة الشرج", "ok": true, "why": "صح — الجذع بينتهي بفتحة المجمع في الذكر وفتحة الشرج في الأنثى."}, {"t": "الأنثى، أما الذكر ففتحته فتحة الشرج", "ok": false, "why": "غلط — ده معكوس؛ المجمع للذكر والشرج للأنثى."}, {"t": "الاتنين، وبتختلف التسمية بس", "ok": false, "why": "غلط — النص بيفرّق بينهم بالجنس."}, {"t": "الرأس عند قاعدة الرمح", "ok": false, "why": "غلط — الرأس فيه الفم والشفاة والبلعوم، مش فتحة المجمع."}], "f": []}, {"n": 15, "q": "الذيل في النيماتودا ما بتمتدش فيه القناة الهضمية، وأشكاله تقسيمية وليها أهمية في تمييز الأنواع", "opts": [{"t": "صح", "ok": true, "why": "صح — ده بالنص في ص٢٠٠، والذيل هو آخر الأجزاء التلاتة."}, {"t": "خطأ", "ok": false, "why": "غلط — النص بيقول إن القناة الهضمية ما بتمتدش فيه."}], "f": []}, {"n": 16, "q": "الأمراض غير الطفيلية هي مجموعة أمراض سببها…", "opts": [{"t": "ظروف بيئية أو عوامل خارجية غير مناسبة بتأثر على العمليات الفسيولوجية", "ok": true, "why": "صح — مش كائنات متطفلة، والأعراض بتظهر حسب درجة الاختلال."}, {"t": "كائنات متطفلة صغيرة الحجم مش بتتشاف بالعين", "ok": false, "why": "غلط — ده تعريف الأعراض الخفية للفيروسات والميكوبلازما، مش غير الطفيلية."}, {"t": "نقص عناصر غذائية بس", "ok": false, "why": "غلط — نقص العناصر جزء منها، ومعاه الحرارة والضوء والأمطار والأدخنة والمبيدات."}, {"t": "طفرات وراثية في أصناف المحصول", "ok": false, "why": "غلط — مفيش ذكر للطفرات الوراثية في تعريفها."}], "f": []}, {"n": 17, "q": "المبيدات الفطرية أو الحشرية نفسها ممكن تكون سبب المرض، فلازم تسأل عن تاريخ المعاملة قبل التشخيص", "opts": [{"t": "صح", "ok": true, "why": "صح — الكتاب بيحط المبيد ضمن أسباب الأمراض غير الطفيلية."}, {"t": "خطأ", "ok": false, "why": "غلط — الفكرة دي مذكورة صريح وبتغيّر طريقة التشخيص."}], "f": []}, {"n": 18, "q": "في احمرار أوراق القطن، الاحمرار بيبدأ عادة على…", "opts": [{"t": "حواف الورقة وينتشر لحد ما يعم سطحها", "ok": true, "why": "صح — البداية على الحواف، وفي الشديدة بيتأثر اللوز والأفرع ويتلونوا بالأحمر."}, {"t": "منتصف الورقة وينتشر للحواف", "ok": false, "why": "غلط — الترتيب معكوس؛ البداية من الحواف."}, {"t": "العروق بس من غير الحواف", "ok": false, "why": "غلط — الاصفرار بين العروق ده وصف نقص عناصر، مش احمرار القطن."}, {"t": "الثمار واللوز قبل الأوراق", "ok": false, "why": "غلط — الأوراق بتظهر عليها الأعراض الأول، واللوز بيتأثر في الحالات الشديدة."}], "f": []}, {"n": 19, "q": "أكتر أصناف القطن تأثرا باحمرار الأوراق وأقلها تأثرا", "opts": [{"t": "جيزة ٣٠ شديد التأثر، والمنوفي والأشموني أقل تأثرا", "ok": true, "why": "صح — كل الأصناف بتتأثر بس الحساسية مختلفة، وده الترتيب المذكور."}, {"t": "المنوفي شديد التأثر، وجيزة ٣٠ أقل تأثرا", "ok": false, "why": "غلط — ده معكوس، والمنوفي من أقل الأصناف تأثرا."}, {"t": "الأشموني شديد التأثر، والمنوفي أقل تأثرا", "ok": false, "why": "غلط — الاتنين من الأقل تأثرا، والشديد هو جيزة ٣٠."}, {"t": "كل الأصناف بنفس الدرجة", "ok": false, "why": "غلط — النص بيقول الحساسية تختلف بين الأصناف."}], "f": []}, {"n": 20, "q": "تصمغ أشجار الحلويات سببه ارتفاع منسوب الماء الأرضي، ومن مقاومته الصرف وعدم الزراعة في الأراضي المرتفعة المنسوب واختيار أصول مقاومة", "opts": [{"t": "صح", "ok": true, "why": "صح — التلات نقط دي هي المقاومة المذكورة، والأعراض إفرازات صمغية على الأفرع والسوق."}, {"t": "خطأ", "ok": false, "why": "غلط — السبب والمقاومة مطابقين للنص في ص٢٠٦."}], "f": []}, {"n": 21, "q": "لسعة الشمس في المانجو اتلاحظت حديثا على أصناف…", "opts": [{"t": "تيمور وقلب الثور والدبشة", "ok": true, "why": "صح — دي الأصناف المذكورة، ولسه ما اتلاحظتش على غيرها."}, {"t": "الزبدية والعويس والسنارة", "ok": false, "why": "غلط — الأسماء دي مش مذكورة في الجلسة."}, {"t": "كل أصناف المانجو بالتساوي", "ok": false, "why": "غلط — النص بيقول اتلاحظت على أصناف معينة بس."}, {"t": "الأصناف المتأخرة بس", "ok": false, "why": "غلط — مفيش ربط بين الإصابة وتأخر النضج في النص."}], "f": []}, {"n": 22, "q": "ثمار الطماطم على نباتات عروشها كثيفة ما بتصابش بلسعة الشمس، وإصابة العروش بالأمراض اللي بتسقط الأوراق بتعرض الثمار للإصابة", "opts": [{"t": "صح", "ok": true, "why": "صح — التظليل بيحمي، وسقوط الأوراق بيكشف الثمار للشمس المباشرة."}, {"t": "خطأ", "ok": false, "why": "غلط — دي نقطة مهمة في المقاومة بالنص في ص٢٠٦."}], "f": []}, {"n": 23, "q": "العناصر الصغرى اللي النبات محتاج منها كميات ضئيلة هي…", "opts": [{"t": "الحديد والزنك والمنجنيز والبورون والنحاس والموليبدنيم والماغنسيوم", "ok": true, "why": "صح — دي قائمة العناصر الصغرى بالنص، والكبرى هي الآزوت والفوسفور والبوتاسيوم."}, {"t": "الآزوت والفوسفور والبوتاسيوم", "ok": false, "why": "غلط — دي العناصر الكبرى اللي بتضاف بكميات كبيرة في صورة أسمدة."}, {"t": "الآزوت والحديد والزنك", "ok": false, "why": "غلط — خلط بين كبرى وصغرى؛ الآزوت من الكبرى."}, {"t": "الكالسيوم والكبريت والآزوت", "ok": false, "why": "غلط — المجموعة دي مش هي اللي الكتاب بيسميها صغرى."}], "f": []}, {"n": 24, "q": "اصفرار يبدأ من الأوراق الحديثة ثم رمادي أو بني وموت الأنسجة، وفي الموالح صغر الأوراق الحديثة وتقزم الأغصان وازدياد سمك القشرة — نقص…", "opts": [{"t": "الزنك", "ok": true, "why": "صح — ده وصف نقص الزنك، وأكتر ما يظهر في الأراضي الرملية والجيرية والمرتفعة القلوية."}, {"t": "الحديد", "ok": false, "why": "غلط — الحديد شحوبه واصفرار بين العروق في الأراضي الجيرية، مش ازدياد سمك القشرة."}, {"t": "المنجنيز", "ok": false, "why": "غلط — المنجنيز تبرقش وبقع خضراء باهتة، وأوضح ما يكون على الموالح والتفاح والفول السوداني."}, {"t": "الآزوت", "ok": false, "why": "غلط — الآزوت أصفرار عام مع تقزم ثم جفاف وتساقط، مش بيبدأ من الحديثة."}], "f": []}, {"n": 25, "q": "تقزم النباتات مع بقع صدئية على الأوراق، وأكتر ما تظهر على الذرة والموالح والبطاطس والقطن — نقص…", "opts": [{"t": "البوتاسيوم", "ok": true, "why": "صح — والبوتاسيوم بيدخل في تكوين الكربوهيدرات وبيزود مقاومة النبات للأمراض."}, {"t": "الفوسفور", "ok": false, "why": "غلط — الفوسفور أخضر داكن بيتحول لأحمر أو قرمزي مع صغر المجموع الجذري."}, {"t": "الحديد", "ok": false, "why": "غلط — الحديد شحوب واصفرار بين العروق، ومش بقع صدئية."}, {"t": "المنجنيز", "ok": false, "why": "غلط — المنجنيز تبرقش وبقع خضراء باهتة."}], "f": []}, {"n": 26, "q": "تغير اللون الأخضر الطبيعي لأخضر داكن ثم أحمر أو قرمزي، مع صغر المجموع الجذري وتأخر النضج — نقص…", "opts": [{"t": "الفوسفور", "ok": true, "why": "صح — ونقصه بيقلل سرعة انقسام الخلايا ويعطل النمو، وعلاجه سوبر فوسفات."}, {"t": "البوتاسيوم", "ok": false, "why": "غلط — البوتاسيوم بقع صدئية وتقزم، ومش بيتحول لقرمزي."}, {"t": "الآزوت", "ok": false, "why": "غلط — الآزوت أصفرار، مش أحمر أو قرمزي."}, {"t": "الزنك", "ok": false, "why": "غلط — الزنك اصفرار من الأوراق الحديثة ثم رمادي أو بني."}], "f": []}, {"n": 27, "q": "الحديد في الأراضي الجيرية بيتحول لأملاح حديديك غير قابلة للامتصاص، فبيظهر شحوب واصفرار بين العروق، وبيعالج برش حديد مخلوب", "opts": [{"t": "صح", "ok": true, "why": "صح — وده اللي بيفسر إن أعراضه بتكثر في الجيرية، وأكثرها على الموالح والعنب والكمثرى والتفاح والخوخ والبرقوق."}, {"t": "خطأ", "ok": false, "why": "غلط — السبب والعلاج مطابقين للنص في ص٢٠٨."}], "f": []}, {"n": 28, "q": "الاصفرار المنجنيزي للوبيا ولفحة باهالا لقصب السكر بيرتبطوا بنقص…", "opts": [{"t": "المنجنيز", "ok": true, "why": "صح — والمنجنيز بيدخل في عمليات الأكسدة والاختزال، وأعراضه تبرقش بين العروق."}, {"t": "الحديد", "ok": false, "why": "غلط — الحديد شحوب واصفرار بين العروق في الجيرية، ومفيش ربط بالوبيا وقصب السكر."}, {"t": "الزنك", "ok": false, "why": "غلط — الزنك في الذرة تخطيط بين العروق، وفي الخوخ اصفرار وتورد."}, {"t": "الماغنسيوم", "ok": false, "why": "غلط — الماغنسيوم مذكور في قائمة العناصر الصغرى بس، ومفيش له أعراض في الجلسة."}], "f": []}, {"n": 29, "q": "أعراض نقص العناصر بتتشابه كتير مع أعراض الأمراض الفيروسية، فالتشخيص محتاج دليل مش شكل الورقة", "opts": [{"t": "صح", "ok": true, "why": "صح — دي نقطة التشخيص اللي الكتاب بيقفل بيها الفصل: العلامات أو دورة المرض، مش شكل الورقة."}, {"t": "خطأ", "ok": false, "why": "غلط — التشابه مذكور صريح في ص٢٠٧ وفي خلاصة الفصل."}], "f": []}];
+var KEY='wiqaya.nematode.v1';
+var st={order:Q.map(function(_,i){return i;}),marks:{},cursor:0,filter:'all'};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.order&&p.order.length===Q.length){st.order=p.order;}if(p&&p.marks){st.marks=p.marks;}if(p&&typeof p.cursor==='number'){st.cursor=p.cursor;}if(p&&p.filter){st.filter=p.filter;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function counts(){var k=0,w=0;for(var n in st.marks){if(st.marks[n]==='known')k++;else if(st.marks[n]==='wrong')w++;}return{k:k,w:w,d:Q.length-k-w};}
+function list(){var b=st.order.map(function(i){return Q[i];}).filter(Boolean);if(st.filter==='wrong')return b.filter(function(q){return st.marks[q.n]==='wrong';});if(st.filter==='flag')return b.filter(function(q){return q.f&&q.f.length;});return b;}
+var pick=null,revealed=false;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function render(){
+  var c=counts();
+  document.getElementById('counts').innerHTML='<span><b>'+c.k+'</b> عرفتها</span><span><b>'+c.w+'</b> غلطت</span><span><b>'+c.d+'</b> متبقي</span>';
+  var f=document.getElementById('filters');f.innerHTML='';
+  [['all','الكل'],['wrong','اللي غلطت فيه'],['flag','للمراجعة']].forEach(function(p){
+    var b=el('button','chip'+(st.filter===p[0]?' on':''),p[1]);b.type='button';
+    b.onclick=function(){st.filter=p[0];st.cursor=0;pick=null;revealed=false;save();render();};f.appendChild(b);
+  });
+  var L=list(),card=document.getElementById('card');card.innerHTML='';
+  if(st.cursor>L.length-1)st.cursor=Math.max(0,L.length-1);
+  if(!L.length){card.appendChild(el('p','empty','لسه ما علّمتش ولا سؤال غلط في الفلتر ده.'));
+    var bk=el('button','chip','رجّعني لكل الأسئلة');bk.type='button';bk.onclick=function(){st.filter='all';st.cursor=0;save();render();};card.appendChild(bk);return;}
+  var q=L[st.cursor];
+  card.appendChild(el('p','progress','سؤال '+(st.cursor+1)+' من '+L.length));
+  var head=el('div','qhead');head.appendChild(el('span','num',String(q.n)));
+  (q.f||[]).forEach(function(t){head.appendChild(el('span','badge',t));});
+  if(st.marks[q.n])head.appendChild(el('span','tag '+(st.marks[q.n]==='known'?'ok':'bad'),st.marks[q.n]==='known'?'عرفتها':'غلطت'));
+  card.appendChild(head);
+  card.appendChild(el('p','qtext',q.q));
+  var opts=el('div','opts');
+  q.opts.forEach(function(op,i){
+    var cls='opt';
+    if(pick===i)cls+=' pick';
+    if(revealed){cls+=op.ok?' right':' wrong';}
+    var b=el('button',cls);b.type='button';
+    b.appendChild(el('span','t',op.t));
+    if(revealed)b.appendChild(el('span','why',op.why));
+    b.onclick=function(){if(!revealed){pick=i;render();}};
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  if(!revealed){var rv=el('button','main','اعرض الإجابة');rv.type='button';rv.onclick=function(){revealed=true;render();};card.appendChild(rv);}
+  else{var mk=el('div','marks');
+    var k=el('button','mark ok','عرفتها');k.type='button';k.onclick=function(){mark('known');};
+    var w=el('button','mark bad','غلطت');w.type='button';w.onclick=function(){mark('wrong');};
+    mk.appendChild(k);mk.appendChild(w);card.appendChild(mk);}
+  var nav=el('div','nav');
+  var pv=el('button','chip','السابق');pv.type='button';pv.disabled=st.cursor===0;
+  pv.onclick=function(){if(st.cursor>0){st.cursor--;pick=null;revealed=false;save();render();}};
+  var nx=el('button','chip','التالي');nx.type='button';nx.disabled=st.cursor>=L.length-1;
+  nx.onclick=function(){if(st.cursor<L.length-1){st.cursor++;pick=null;revealed=false;save();render();}};
+  nav.appendChild(pv);nav.appendChild(nx);card.appendChild(nav);
+}
+function mark(m){var L=list();var q=L[st.cursor];if(!q)return;st.marks[q.n]=m;if(st.cursor<L.length-1)st.cursor++;pick=null;revealed=false;save();render();}
+document.getElementById('shuffle').onclick=function(){var a=Q.map(function(_,i){return i;});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}st.order=a;st.cursor=0;st.filter='all';pick=null;revealed=false;save();render();};
+document.getElementById('reset').onclick=function(){st.order=Q.map(function(_,i){return i;});st.marks={};st.cursor=0;st.filter='all';pick=null;revealed=false;save();render();};
+render();
+</script>
+</body>
+</html>
