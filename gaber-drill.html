@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شرح د. جبر: 30 سؤال</title>
+<style>
+:root{--ink:#231f1c;--ink2:#6b635c;--hair:#e2dcd4;--page:#faf7f2;--ok:#1b6b3d;--bad:#8d2323;--flag:#8a5a12}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:21px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 12px;line-height:1.6}
+.bar{display:flex;flex-direction:column;gap:9px;padding-bottom:12px;border-bottom:1px solid var(--hair);margin-bottom:16px}
+.counts{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.counts b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.chip:disabled{opacity:.4}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.num{font-size:13px;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(190,120,20,.14);color:var(--flag)}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px}
+.tag.ok{background:rgba(30,130,70,.14);color:var(--ok)}
+.tag.bad{background:rgba(170,40,40,.14);color:var(--bad)}
+.qtext{font-size:17px;line-height:1.8;margin:0 0 14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.opt{text-align:right;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;cursor:pointer;min-height:52px}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.right{border-color:var(--ok);background:rgba(30,130,70,.10)}
+.opt.wrong{border-color:var(--bad);background:rgba(170,40,40,.10)}
+.opt .why{display:block;margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.opt.right .why{color:#175c34}
+.opt.wrong .why{color:#7d2020}
+.main{width:100%;min-height:54px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--page);font:inherit;font-size:16px;cursor:pointer}
+.marks{display:flex;gap:10px;margin-top:6px}
+.mark{flex:1;min-height:50px;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;background:transparent;border:1px solid var(--hair)}
+.mark.ok{border-color:var(--ok);color:var(--ok)}
+.mark.bad{border-color:var(--bad);color:var(--bad)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.empty{padding:24px 0;color:var(--ink2);font-size:15px}
+.foot{margin-top:26px;font-size:12px;color:var(--ink2);line-height:1.7;border-top:1px solid var(--hair);padding-top:12px}
+.progress{font-size:13px;color:var(--ink2);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>شرح د. جبر: 30 سؤال</h1>
+  <p class="sub">من شرح د. جبر المبسط: الجراثيم وطرق التكاثر، طرق التزاوج، طرق الإصابة، التقسيم، وطور الشتاء في كل دورة مرض. كل اختيار وليه.</p>
+  <div class="bar">
+    <div class="counts" id="counts"></div>
+    <div class="chips" id="filters"></div>
+    <div class="chips">
+      <button class="chip" id="shuffle" type="button">خلط</button>
+      <button class="chip" id="reset" type="button">من الأول</button>
+    </div>
+  </div>
+  <div id="card"></div>
+  <p class="foot">الأسئلة من شرح د. جبر (وقاية، الفطريات) بأرقام السليدات. اللي السليد مش واضح فيه أو السليدات نفسها فيها اسم قديم، بيتكتب في الشرح.</p>
+</div>
+<script>
+var Q = [{"n": 1, "q": "الجرثومة اللي بتتحرك في الماء بالأهداب اسمها", "opts": [{"t": "Zoospores جراثيم هدبية", "ok": true, "why": "صح — الهدبية هي اللي بتعوم في الماء، وعلشانها البيضية بتحب الرطوبة."}, {"t": "Sporangiospores", "ok": false, "why": "دي بتتكون جوه كيس جرثومي، ومش متحركة."}, {"t": "Chlamydospores", "ok": false, "why": "دي جدارها سميك للبقاء، مش للحركة."}, {"t": "Conidia", "ok": false, "why": "دي بتتكون من بره على حامل كونيدي."}], "f": []}, {"n": 2, "q": "الجرثومة اللي جدارها سميك وبتستحمل الظروف الصعبة اسمها", "opts": [{"t": "Chlamydospores كلاميدية", "ok": true, "why": "صح — جرثومة بقاء، وبيشتي بيها الفيوزاريوم في التربة."}, {"t": "Zoospores", "ok": false, "why": "دي متحركة بالأهداب وبتحتاج ماء."}, {"t": "Oidia", "ok": false, "why": "دي بتتكون من تفكك الهيفا لخلايا."}, {"t": "Ascospores", "ok": false, "why": "دي جرثومة جنسية جوه كيس أسكي."}], "f": []}, {"n": 3, "q": "الأويدية Oidia بتتكون إزاي؟", "opts": [{"t": "من تفكك الهيفا لخلايا", "ok": true, "why": "صح — الهيفا بتتفكك لخلايا كل واحدة تقدر تكمل لوحدها."}, {"t": "جوه كيس جرثومي", "ok": false, "why": "دي الأسبورانجية."}, {"t": "على حامل كونيدي", "ok": false, "why": "دي الكونيدية."}, {"t": "باندماج نواتين", "ok": false, "why": "ده تكاثر جنسي، والأويدية لاجنسية."}], "f": []}, {"n": 4, "q": "أي واحدة من دول مش من طرق التكاثر اللاجنسي؟", "opts": [{"t": "اندماج النواتين Karyogamy", "ok": true, "why": "صح — ده جنسي، واللاجنسي: انقسام بسيط، تبرعم، تجزئة، تكوين جراثيم."}, {"t": "الانقسام البسيط Fission", "ok": false, "why": "لاجنسي: النواة تنقسم ويتكون حاجز."}, {"t": "التبرعم Budding", "ok": false, "why": "لاجنسي زي الخميرة."}, {"t": "التجزئة Fragmentation", "ok": false, "why": "لاجنسي: الخيط يتكسر وكل جزء يكمل."}], "f": []}, {"n": 5, "q": "الوعاء الدورقي اللي بيتجمع فيه الكونيديات اسمه", "opts": [{"t": "Pycnidium", "ok": true, "why": "صح — والتراكيب التانية: Coremium ضفيرة، Sporodochium وسادة، Acervulus كويمة تحت البشرة."}, {"t": "Acervulus", "ok": false, "why": "دي الكويمة تحت بشرة العائل."}, {"t": "Sporodochium", "ok": false, "why": "دي الوسادة الكونيدية."}, {"t": "Coremium", "ok": false, "why": "دي الضفيرة الكونيدية."}], "f": []}, {"n": 6, "q": "الجرثومة الجنسية في الطائفة البيضية اسمها", "opts": [{"t": "Oospore بيضية", "ok": true, "why": "صح — البيضية جرثومتها بيضية، والزيجية زيجية."}, {"t": "Zygospore", "ok": false, "why": "دي بتاعة الزيجية."}, {"t": "Ascospores", "ok": false, "why": "دي بتاعة الأسكية، وغالبا 8 في الكيس."}, {"t": "Basidiospores", "ok": false, "why": "دي بتاعة البازيدية، وغالبا 4 على الحامل."}], "f": []}, {"n": 7, "q": "الترتيب الصح لمراحل التكاثر الجنسي", "opts": [{"t": "بلازموجامي ← كاريوجامي ← ميوزيس", "ok": true, "why": "صح — سؤال مشهور: سيتوبلازمي ثم نووي ثم اختزالي."}, {"t": "كاريوجامي ← بلازموجامي ← ميوزيس", "ok": false, "why": "الاندماج النووي بعد السيتوبلازمي."}, {"t": "ميوزيس ← بلازموجامي ← كاريوجامي", "ok": false, "why": "الاختزالي آخر مرحلة."}, {"t": "بلازموجامي ← ميوزيس ← كاريوجامي", "ok": false, "why": "الكاريوجامي قبل الميوزيس."}], "f": []}, {"n": 8, "q": "البلازموجامي معناها", "opts": [{"t": "اندماج السيتوبلازم فالنواتين تبقى في خلية واحدة (n+n)", "ok": true, "why": "صح — ثنائي الأنوية، وبعدها الاندماج النووي."}, {"t": "اندماج النواتين (2n)", "ok": false, "why": "ده الكاريوجامي."}, {"t": "انقسام اختزالي", "ok": false, "why": "ده الميوزيس."}, {"t": "تكوين جراثيم لاجنسية", "ok": false, "why": "ده مش تكاثر جنسي أصلا."}], "f": []}, {"n": 9, "q": "أي طريقة تزاوج معناها إن العضوين الذكري والأنثوي نفسهم يندمجوا؟", "opts": [{"t": "Gametangial copulation", "ok": true, "why": "صح — أما اللمس ونقل النواة فهو Gametangial contact."}, {"t": "Gametangial contact", "ok": false, "why": "دي لمس ونقل نواة، مش اندماج."}, {"t": "Spermatization", "ok": false, "why": "دي خلية ذكرية صغيرة تلقح هيفا استقبال."}, {"t": "Somatogamy", "ok": false, "why": "دي اندماج هيفتين عاديتين."}], "f": []}, {"n": 10, "q": "Spermatization معناها", "opts": [{"t": "خلية ذكرية صغيرة تلقح هيفا استقبال", "ok": true, "why": "صح — واحدة من طرق التزاوج الخمسة."}, {"t": "اندماج جاميطات متحركة", "ok": false, "why": "دي Isogamy و Anisogamy."}, {"t": "اندماج هيفتين عاديتين", "ok": false, "why": "دي Somatogamy."}, {"t": "اندماج العضوين نفسهم", "ok": false, "why": "دي Gametangial copulation."}], "f": []}, {"n": 11, "q": "Somatogamy معناها", "opts": [{"t": "هيفتين عاديتين يندمجوا", "ok": true, "why": "صح — أشهر مثال في الأصداء والتفحمات."}, {"t": "جاميطتين متحركتين يندمجوا", "ok": false, "why": "دي Isogamy."}, {"t": "خلية ذكرية تلقح هيفا استقبال", "ok": false, "why": "دي Spermatization."}, {"t": "عضوين يلمسوا وينقلوا نواة", "ok": false, "why": "دي Gametangial contact."}], "f": []}, {"n": 12, "q": "الأبريصوريوم وأنبوبة الاختراق والممصات Haustoria بتخص أنهي طريق إصابة؟", "opts": [{"t": "الاختراق المباشر", "ok": true, "why": "صح — العضو بيثبت الهيفا، وأنبوبة الاختراق تخترق، والممصات تاخد الغذاء من الخلية الحية."}, {"t": "الفتحات الطبيعية", "ok": false, "why": "دي الثغور والعديسات والثغور المائية."}, {"t": "الجروح", "ok": false, "why": "دي جروح ميكانيكية أو شقوق خروج الجذور الجانبية."}, {"t": "عن طريق الحشرات", "ok": false, "why": "مش من الطرق التلاتة اللي في السليد."}], "f": []}, {"n": 13, "q": "أي واحدة من دول فتحة طبيعية بيخش منها الفطر؟", "opts": [{"t": "الثغور المائية Hydathodes", "ok": true, "why": "صح — الفتحات الطبيعية: الثغور، العديسات، الثغور المائية."}, {"t": "شقوق خروج الجذور الجانبية", "ok": false, "why": "دي بتتحسب جروح، مش فتحات طبيعية."}, {"t": "الجروح الميكانيكية", "ok": false, "why": "دي الطريق التالت أصلا."}, {"t": "اختراق الكيوتيكل مباشرة", "ok": false, "why": "ده اختراق مباشر."}], "f": []}, {"n": 14, "q": "المملكة اللي السليدات حاطة تحتها الفطريات البيضية Oomycetes هي", "opts": [{"t": "Chromista أشباه فطريات", "ok": true, "why": "صح — البيضية تحت Chromista، والجذر الصولجاني والأعفان اللزجة تحت Protozoa."}, {"t": "Protozoa", "ok": false, "why": "دي للأعفان اللزجة والجذر الصولجاني."}, {"t": "Fungi الحقيقية", "ok": false, "why": "دي للكيتريدية والزيجية والأسكية والبازيدية."}, {"t": "Monera", "ok": false, "why": "مش موجودة في التقسيم ده أصلا."}], "f": []}, {"n": 15, "q": "الأعفان اللزجة Myxomycetes بتتقع تحت أنهي مملكة في السليدات؟", "opts": [{"t": "Protozoa أشباه فطريات", "ok": true, "why": "صح — معاها الجذر الصولجاني Plasmodiophoromycetes."}, {"t": "Chromista", "ok": false, "why": "دي للبيضية."}, {"t": "Fungi الحقيقية", "ok": false, "why": "السليد حاططها برة الفطريات الحقيقية."}, {"t": "Ascomycetes", "ok": false, "why": "دي طائفة جوه الفطريات الحقيقية."}], "f": []}, {"n": 16, "q": "الفطريات الناقصة Deuteromycetes السليد حاططها فين؟", "opts": [{"t": "تحت الأسكية Ascomycetes", "ok": true, "why": "صح — لأن تكاثرها الجنسي مش معروف، وأغلبها قريب من الأسكية."}, {"t": "تحت البازيدية", "ok": false, "why": "لأ، تحت الأسكية."}, {"t": "تحت البيضية", "ok": false, "why": "دي مملكة تانية خالص."}, {"t": "طائفة مستقلة تحت Fungi", "ok": false, "why": "السليد حاططها تحت الأسكية."}], "f": []}, {"n": 17, "q": "ثآليل البطاطس مسببها بيتدرس تحت", "opts": [{"t": "Chytridiomycetes", "ok": true, "why": "صح — Synchytrium endobioticum، وأكياسه الساكنة بتعيش سنين في التربة."}, {"t": "Oomycetes", "ok": false, "why": "البيضية زي بيثيم وفيتوفثورا."}, {"t": "Zygomycetes", "ok": false, "why": "الزيجية زي رايزوبس."}, {"t": "Plasmodiophoromycetes", "ok": false, "why": "دي الجذر الصولجاني والجرب المسحوقي."}], "f": []}, {"n": 18, "q": "الجذر الصولجاني في الصليبيات مسببه", "opts": [{"t": "Plasmodiophora brassicae", "ok": true, "why": "صح — من Plasmodiophoromycetes تحت Protozoa، والجذور بتتضخم شكل صولجان."}, {"t": "Spongospora subterranea", "ok": false, "why": "دي الجرب المسحوقي في البطاطس."}, {"t": "Synchytrium endobioticum", "ok": false, "why": "دي ثآليل البطاطس."}, {"t": "Pythium sp.", "ok": false, "why": "ده الذبول الطري للبادرات."}], "f": []}, {"n": 19, "q": "اللفحة المتأخرة في البطاطس الفطر بيقضي الشتاء فين؟", "opts": [{"t": "في الدرنات المصابة", "ok": true, "why": "صح — بيطلع منها على البادرة، والهوا والمطر ينقلوا للأوراق."}, {"t": "في الأوراق الساقطة", "ok": false, "why": "دي طريقة البياض الزغبي في العنب."}, {"t": "في التربة كجراثيم ساكنة سنين", "ok": false, "why": "دي عادة الجذر الصولجاني والثآليل."}, {"t": "على التقاوي ككونيديا", "ok": false, "why": "دي التخطيط والتبقعات المحمولة على التقاوي."}], "f": []}, {"n": 20, "q": "البياض الزغبي في العنب بيشتي إزاي؟", "opts": [{"t": "جراثيم بيضية في الأوراق الساقطة", "ok": true, "why": "صح — أو ميسيليوم في المحاليق، وبعدها أكياس إسبورانجية وجراثيم متحركة تدخل من الثغور."}, {"t": "ميسيليوم في البراعم", "ok": false, "why": "دي طريقة البياض الدقيقي."}, {"t": "في الدرنات", "ok": false, "why": "دي اللفحة المتأخرة."}, {"t": "في التربة كأجسام حجرية", "ok": false, "why": "دي سكليروتينيا."}], "f": []}, {"n": 21, "q": "جرب التفاح بيشتي فين؟", "opts": [{"t": "ثمار أسكية كاذبة في الأوراق الساقطة", "ok": true, "why": "صح — وفي الربيع جراثيم أسكية تعمل الإصابة الأولية، وبعدها كونيديا."}, {"t": "كونيديا على البراعم", "ok": false, "why": "الدقيقي هو اللي بيشتي ميسيليوم في البراعم."}, {"t": "في الدرنات", "ok": false, "why": "ده مش مرض درنات."}, {"t": "في الأزهار", "ok": false, "why": "مش دورة جرب التفاح."}], "f": []}, {"n": 22, "q": "التفحم السائب في القمح والشعير بيخترق إزاي؟", "opts": [{"t": "اختراق الجنين عن طريق الزهرة", "ok": true, "why": "صح — الجراثيم تقع على الأزهار والميسيليوم يسكن في الجنين، فعلشان كده لازم مبيد جهازي."}, {"t": "اختراق البادرة", "ok": false, "why": "دي طريقة النتن واللوائي في القمح والمغطى في الشعير."}, {"t": "اختراق موضعي", "ok": false, "why": "دي طريقة التفحم العادي في الذرة الشامية."}, {"t": "عن طريق الثغور", "ok": false, "why": "مش من طرق اختراق التفحمات."}], "f": []}, {"n": 23, "q": "التفحم العادي في الذرة الشامية بيخترق إزاي؟", "opts": [{"t": "اختراق موضعي", "ok": true, "why": "صح — ورم مكان الإصابة بس، على الكيزان والساق والورق والنورة المذكرة."}, {"t": "اختراق الجنين عن طريق الزهرة", "ok": false, "why": "دي طريقة السائب في القمح والشعير."}, {"t": "اختراق البادرة", "ok": false, "why": "دي طريقة النتن واللوائي والمغطى في الشعير."}, {"t": "عن طريق الحشرات", "ok": false, "why": "مش من طرق اختراق التفحمات."}], "f": []}, {"n": 24, "q": "في دورة صدأ الساق، الطور اللي بيقضي بيه الشتاء هو", "opts": [{"t": "التيليتي III", "ok": true, "why": "صح — على القمح آخر الموسم، ومن إنباته يطلع البازيدي اللي يصيب البربري."}, {"t": "اليوريدي II", "ok": false, "why": "ده اللي بيتكرر وينشر الوباء خلال الموسم."}, {"t": "البكني 0", "ok": false, "why": "ده على البربري وبخصب هيفا الاستقبال."}, {"t": "الأسيدي I", "ok": false, "why": "ده اللي بيصيب القمح من البربري."}], "f": []}, {"n": 25, "q": "الطور اللي بيتكرر وينشر الوباء خلال موسم الصدأ هو", "opts": [{"t": "اليوريدي II", "ok": true, "why": "صح — وفي مصر الإصابة بتيجي من جراثيم يوريدية شايلها الهوا، مش من البربري."}, {"t": "التيليتي III", "ok": false, "why": "ده طور الشتاء."}, {"t": "البازيدي IV", "ok": false, "why": "ده بيصيب البربري."}, {"t": "البكني 0", "ok": false, "why": "ده على البربري أول الموسم."}], "f": []}, {"n": 26, "q": "الذبول الفيوزاريومي في الطماطم الفطر بيعيش في التربة إزاي؟", "opts": [{"t": "جراثيم كلاميدية سنين", "ok": true, "why": "صح — ويدخل من الجروح وشقوق الجذور ويسد أوعية الخشب."}, {"t": "أجسام حجرية", "ok": false, "why": "دي سكليروتينيا."}, {"t": "جراثيم بيضية", "ok": false, "why": "دي البيضية."}, {"t": "كونيديا على البقايا بس", "ok": false, "why": "الكونيديا للانتشار، لكن البقاء بالكلاميدية."}], "f": []}, {"n": 27, "q": "الصدأ الأبيض في الصليبيات Albugo candida بينتمي لـ", "opts": [{"t": "Oomycetes البيضية", "ok": true, "why": "صح — اسمه صدأ أبيض لكنه مش من فطريات الأصداء، دي بازيدية."}, {"t": "Basidiomycetes", "ok": false, "why": "دي فطريات الأصداء الحقيقية."}, {"t": "Ascomycetes", "ok": false, "why": "لأ، ده بيضي."}, {"t": "Deuteromycetes", "ok": false, "why": "لأ، ده بيضي."}], "f": []}, {"n": 28, "q": "الفرق الأساسي بين البياض الدقيقي والزغبي إن الدقيقي", "opts": [{"t": "مسحوق سطحي ومش محتاج ماء حر", "ok": true, "why": "صح — الزغبي بيضي ومن السطح السفلي ومحتاج ماء حر."}, {"t": "من السطح السفلي ومحتاج ماء حر", "ok": false, "why": "ده وصف الزغبي."}, {"t": "بيصيب الجذور", "ok": false, "why": "الدقيقي على الأوراق والأفرع."}, {"t": "جراثيمه هدبية", "ok": false, "why": "الهدبية للبيضية، والدقيقي أسكي."}], "f": []}, {"n": 29, "q": "Rhizoctonia solani بيتدرس في السليدات تحت", "opts": [{"t": "Basidiomycetes", "ok": true, "why": "صح — وطوره الجنسي Thanatephorus cucumeris، والهيفا بتتفرع بزاوية قائمة وحاجز قريب من التفرع."}, {"t": "Deuteromycetes", "ok": false, "why": "الجدول القديم حاططها ناقصة، لكن السليدات بتدرسها بازيدية."}, {"t": "Oomycetes", "ok": false, "why": "لأ، بازيدية."}, {"t": "Zygomycetes", "ok": false, "why": "لأ، بازيدية."}], "f": []}, {"n": 30, "q": "التفحم المغطى (النتن) في القمح بيتميز بـ", "opts": [{"t": "غلاف الحبة سليم وريحتها سمكية", "ok": true, "why": "صح — والحبوب المتفحمة تنكسر في الحصاد وتلوث السليمة، فالإصابة بتيجي مع الزراعة."}, {"t": "السنبلة كلها مسحوق أسود بيطير", "ok": false, "why": "ده السائب في القمح والشعير."}, {"t": "أورام كبيرة على الكيزان", "ok": false, "why": "ده التفحم العادي في الذرة الشامية."}, {"t": "خطوط صفرا على الأوراق", "ok": false, "why": "ده الصدأ المخطط."}], "f": []}];
+var KEY='gaber.30.v1';
+var st={order:Q.map(function(_,i){return i;}),marks:{},cursor:0,filter:'all'};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.order&&p.order.length===Q.length){st.order=p.order;}if(p&&p.marks){st.marks=p.marks;}if(p&&typeof p.cursor==='number'){st.cursor=p.cursor;}if(p&&p.filter){st.filter=p.filter;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var _pos={},_cnt={};(function(){Q.forEach(function(q){var l=q.opts.length;_cnt[l]=_cnt[l]||0;_pos[q.n]=(_cnt[l]+1)%l;_cnt[l]++;});})();
+function ordFor(n,opts){var len=opts.length,ci=0,i;for(i=0;i<len;i++){if(opts[i].ok){ci=i;break;}}
+var t=_pos[n];var rest=[];for(i=0;i<len;i++){if(i!==ci)rest.push(i);}
+var s=(n*2654435761)%4294967296;for(i=rest.length-1;i>0;i--){s=(s*1664525+1013904223)%4294967296;var j=s%(i+1);var x=rest[i];rest[i]=rest[j];rest[j]=x;}
+var ord=[];for(i=0;i<len;i++){ord.push(i===t?ci:rest.shift());}return ord;}
+function counts(){var k=0,w=0;for(var n in st.marks){if(st.marks[n]==='known')k++;else if(st.marks[n]==='wrong')w++;}return{k:k,w:w,d:Q.length-k-w};}
+function list(){var b=st.order.map(function(i){return Q[i];}).filter(Boolean);if(st.filter==='wrong')return b.filter(function(q){return st.marks[q.n]==='wrong';});if(st.filter==='flag')return b.filter(function(q){return q.f&&q.f.length;});return b;}
+var pick=null,revealed=false;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function render(){
+  var c=counts();
+  document.getElementById('counts').innerHTML='<span><b>'+c.k+'</b> عرفتها</span><span><b>'+c.w+'</b> غلطت</span><span><b>'+c.d+'</b> متبقي</span>';
+  var f=document.getElementById('filters');f.innerHTML='';
+  [['all','الكل'],['wrong','اللي غلطت فيه'],['flag','للمراجعة']].forEach(function(p){
+    var b=el('button','chip'+(st.filter===p[0]?' on':''),p[1]);b.type='button';
+    b.onclick=function(){st.filter=p[0];st.cursor=0;pick=null;revealed=false;save();render();};f.appendChild(b);
+  });
+  var L=list(),card=document.getElementById('card');card.innerHTML='';
+  if(st.cursor>L.length-1)st.cursor=Math.max(0,L.length-1);
+  if(!L.length){card.appendChild(el('p','empty','لسه ما علّمتش ولا سؤال غلط في الفلتر ده.'));
+    var bk=el('button','chip','رجّعني لكل الأسئلة');bk.type='button';bk.onclick=function(){st.filter='all';st.cursor=0;save();render();};card.appendChild(bk);return;}
+  var q=L[st.cursor];
+  card.appendChild(el('p','progress','سؤال '+(st.cursor+1)+' من '+L.length));
+  var head=el('div','qhead');head.appendChild(el('span','num',String(q.n)));
+  (q.f||[]).forEach(function(t){head.appendChild(el('span','badge',t));});
+  if(st.marks[q.n])head.appendChild(el('span','tag '+(st.marks[q.n]==='known'?'ok':'bad'),st.marks[q.n]==='known'?'عرفتها':'غلطت'));
+  card.appendChild(head);
+  card.appendChild(el('p','qtext',q.q));
+  var opts=el('div','opts');
+  ordFor(q.n,q.opts).forEach(function(oi){
+    var op=q.opts[oi];
+    var cls='opt';
+    if(pick===oi)cls+=' pick';
+    if(revealed){cls+=op.ok?' right':' wrong';}
+    var b=el('button',cls);b.type='button';
+    b.appendChild(el('span','t',op.t));
+    if(revealed)b.appendChild(el('span','why',op.why));
+    b.onclick=function(){if(!revealed){pick=oi;render();}};
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  if(!revealed){var rv=el('button','main','اعرض الإجابة');rv.type='button';rv.onclick=function(){revealed=true;render();};card.appendChild(rv);}
+  else{var mk=el('div','marks');
+    var k=el('button','mark ok','عرفتها');k.type='button';k.onclick=function(){mark('known');};
+    var w=el('button','mark bad','غلطت');w.type='button';w.onclick=function(){mark('wrong');};
+    mk.appendChild(k);mk.appendChild(w);card.appendChild(mk);}
+  var nav=el('div','nav');
+  var pv=el('button','chip','السابق');pv.type='button';pv.disabled=st.cursor===0;
+  pv.onclick=function(){if(st.cursor>0){st.cursor--;pick=null;revealed=false;save();render();}};
+  var nx=el('button','chip','التالي');nx.type='button';nx.disabled=st.cursor>=L.length-1;
+  nx.onclick=function(){if(st.cursor<L.length-1){st.cursor++;pick=null;revealed=false;save();render();}};
+  nav.appendChild(pv);nav.appendChild(nx);card.appendChild(nav);
+}
+function mark(m){var L=list();var q=L[st.cursor];if(!q)return;st.marks[q.n]=m;if(st.cursor<L.length-1)st.cursor++;pick=null;revealed=false;save();render();}
+document.getElementById('shuffle').onclick=function(){var a=Q.map(function(_,i){return i;});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}st.order=a;st.cursor=0;st.filter='all';pick=null;revealed=false;save();render();};
+document.getElementById('reset').onclick=function(){st.order=Q.map(function(_,i){return i;});st.marks={};st.cursor=0;st.filter='all';pick=null;revealed=false;save();render();};
+render();
+</script>
+</body>
+</html>
