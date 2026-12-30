@@ -68,6 +68,13 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function counts(){var k=0,w=0;for(var n in st.marks){if(st.marks[n]==='known')k++;else if(st.marks[n]==='wrong')w++;}return{k:k,w:w,d:Q.length-k-w};}
 function list(){var b=st.order.map(function(i){return Q[i];}).filter(Boolean);if(st.filter==='wrong')return b.filter(function(q){return st.marks[q.n]==='wrong';});if(st.filter==='flag')return b.filter(function(q){return q.f&&q.f.length;});return b;}
 var pick=null,revealed=false;
+function shufOpts(q){
+  var a=q.opts.slice();
+  var s=(q.n*2654435761)%2147483647; if(s<=0)s+=2147483646;
+  function rnd(){s=(s*16807)%2147483647;return (s-1)/2147483646;}
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 function render(){
   var c=counts();
@@ -89,7 +96,7 @@ function render(){
   card.appendChild(head);
   card.appendChild(el('p','qtext',q.q));
   var opts=el('div','opts');
-  q.opts.forEach(function(op,i){
+  shufOpts(q).forEach(function(op,i){
     var cls='opt';
     if(pick===i)cls+=' pick';
     if(revealed){cls+=op.ok?' right':' wrong';}
