@@ -65,6 +65,11 @@ var KEY='fungi.40.v1';
 var st={order:Q.map(function(_,i){return i;}),marks:{},cursor:0,filter:'all'};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.order&&p.order.length===Q.length){st.order=p.order;}if(p&&p.marks){st.marks=p.marks;}if(p&&typeof p.cursor==='number'){st.cursor=p.cursor;}if(p&&p.filter){st.filter=p.filter;}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+var _pos={},_cnt={};(function(){Q.forEach(function(q){var l=q.opts.length;_cnt[l]=_cnt[l]||0;_pos[q.n]=(_cnt[l]+1)%l;_cnt[l]++;});})();
+function ordFor(n,opts){var len=opts.length,ci=0,i;for(i=0;i<len;i++){if(opts[i].ok){ci=i;break;}}
+var t=_pos[n];var rest=[];for(i=0;i<len;i++){if(i!==ci)rest.push(i);}
+var s=(n*2654435761)%4294967296;for(i=rest.length-1;i>0;i--){s=(s*1664525+1013904223)%4294967296;var j=s%(i+1);var x=rest[i];rest[i]=rest[j];rest[j]=x;}
+var ord=[];for(i=0;i<len;i++){ord.push(i===t?ci:rest.shift());}return ord;}
 function counts(){var k=0,w=0;for(var n in st.marks){if(st.marks[n]==='known')k++;else if(st.marks[n]==='wrong')w++;}return{k:k,w:w,d:Q.length-k-w};}
 function list(){var b=st.order.map(function(i){return Q[i];}).filter(Boolean);if(st.filter==='wrong')return b.filter(function(q){return st.marks[q.n]==='wrong';});if(st.filter==='flag')return b.filter(function(q){return q.f&&q.f.length;});return b;}
 var pick=null,revealed=false;
@@ -89,14 +94,15 @@ function render(){
   card.appendChild(head);
   card.appendChild(el('p','qtext',q.q));
   var opts=el('div','opts');
-  q.opts.forEach(function(op,i){
+  ordFor(q.n,q.opts).forEach(function(oi){
+    var op=q.opts[oi];
     var cls='opt';
-    if(pick===i)cls+=' pick';
+    if(pick===oi)cls+=' pick';
     if(revealed){cls+=op.ok?' right':' wrong';}
     var b=el('button',cls);b.type='button';
     b.appendChild(el('span','t',op.t));
     if(revealed)b.appendChild(el('span','why',op.why));
-    b.onclick=function(){if(!revealed){pick=i;render();}};
+    b.onclick=function(){if(!revealed){pick=oi;render();}};
     opts.appendChild(b);
   });
   card.appendChild(opts);
