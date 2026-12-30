@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جدول د. سالم حمدين: 30 سؤال</title>
+<style>
+:root{--ink:#231f1c;--ink2:#6b635c;--hair:#e2dcd4;--page:#faf7f2;--ok:#1b6b3d;--bad:#8d2323;--flag:#8a5a12}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:21px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 12px;line-height:1.6}
+.bar{display:flex;flex-direction:column;gap:9px;padding-bottom:12px;border-bottom:1px solid var(--hair);margin-bottom:16px}
+.counts{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.counts b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.chip:disabled{opacity:.4}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.num{font-size:13px;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(190,120,20,.14);color:var(--flag)}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px}
+.tag.ok{background:rgba(30,130,70,.14);color:var(--ok)}
+.tag.bad{background:rgba(170,40,40,.14);color:var(--bad)}
+.qtext{font-size:17px;line-height:1.8;margin:0 0 14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.opt{text-align:right;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;cursor:pointer;min-height:52px}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.right{border-color:var(--ok);background:rgba(30,130,70,.10)}
+.opt.wrong{border-color:var(--bad);background:rgba(170,40,40,.10)}
+.opt .why{display:block;margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.opt.right .why{color:#175c34}
+.opt.wrong .why{color:#7d2020}
+.main{width:100%;min-height:54px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--page);font:inherit;font-size:16px;cursor:pointer}
+.marks{display:flex;gap:10px;margin-top:6px}
+.mark{flex:1;min-height:50px;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;background:transparent;border:1px solid var(--hair)}
+.mark.ok{border-color:var(--ok);color:var(--ok)}
+.mark.bad{border-color:var(--bad);color:var(--bad)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.empty{padding:24px 0;color:var(--ink2);font-size:15px}
+.foot{margin-top:26px;font-size:12px;color:var(--ink2);line-height:1.7;border-top:1px solid var(--hair);padding-top:12px}
+.progress{font-size:13px;color:var(--ink2);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>جدول د. سالم حمدين: 30 سؤال</h1>
+  <p class="sub">أسئلة من جدول د. سالم حمدين نفسه: المرض ← المسبب، والمسبب ← المرض، والطوائف، وكل الأقسام. كل اختيار وليه.</p>
+  <div class="bar">
+    <div class="counts" id="counts"></div>
+    <div class="chips" id="filters"></div>
+    <div class="chips">
+      <button class="chip" id="shuffle" type="button">خلط</button>
+      <button class="chip" id="reset" type="button">من الأول</button>
+    </div>
+  </div>
+  <div id="card"></div>
+  <p class="foot">الأسئلة من جدول د. سالم حمدين (أساسيات وقاية النبات، الفرقة الثالثة). الاسم العلمي مكتوب زي ما هو في الجدول، والقياسي في الشرح لو مختلف.</p>
+</div>
+<script>
+var Q = [{"n": 1, "q": "لفحة الأرز (خناق الرقبة) مسببها", "opts": [{"t": "Piricularia oryzae", "ok": true, "why": "صح — الجدول مكتوب فيه Piricularia oryzae (الاسم القياسي Pyricularia oryzae)."}, {"t": "Helminthosporium oryzae", "ok": false, "why": "ده التبقع البني في الأرز."}, {"t": "Ustilaginoidea virens", "ok": false, "why": "ده التفحم الكاذب في الأرز."}, {"t": "Fusarium oxysporum", "ok": false, "why": "ده الذبول الفيوزارمي في القطن والطماطم."}], "f": []}, {"n": 2, "q": "الذبول الفيوزارمي في القطن مسببه", "opts": [{"t": "Fusarium oxysporum f.sp. vasinfectum", "ok": true, "why": "صح — ده المكتوب في الجدول للقطن، والطماطم ليها f.sp. lycopersici."}, {"t": "Fusarium oxysporum f.sp. lycopersici", "ok": false, "why": "ده بتاع الطماطم مش القطن."}, {"t": "Rhizoctonia solani", "ok": false, "why": "ده خناق القطن، مرض تاني."}, {"t": "Verticillium albo-atrum", "ok": false, "why": "ده فيرتيسيليوم، ومش موجود في الجدول."}], "f": []}, {"n": 3, "q": "التفحم النتن في القمح مسببه", "opts": [{"t": "Tilletia foetida", "ok": true, "why": "صح — الجدول: التفحم النتن = Tilletia foetida."}, {"t": "Tilletia caries", "ok": false, "why": "دي التفحم المغطى في القمح."}, {"t": "Ustilago tritici", "ok": false, "why": "ده التفحم السائب في القمح."}, {"t": "Urocystis agropyri", "ok": false, "why": "ده التفحم اللوائي في القمح."}], "f": []}, {"n": 4, "q": "التفحم المغطى في القمح مسببه", "opts": [{"t": "Tilletia caries", "ok": true, "why": "صح — الجدول: المغطى في القمح = Tilletia caries."}, {"t": "Tilletia foetida", "ok": false, "why": "دي التفحم النتن، ريحته سمكية."}, {"t": "Ustilago nuda", "ok": false, "why": "ده التفحم السائب في الشعير."}, {"t": "Sphacelotheca sorghi", "ok": false, "why": "ده التفحم الحبي في الذرة."}], "f": []}, {"n": 5, "q": "التفحم اللوائي في القمح مسببه", "opts": [{"t": "Urocystis agropyri", "ok": true, "why": "صح — الجدول مكتوب فيه Urocystis agropyri (بعض المراجع Urocystis)."}, {"t": "Ustilago tritici", "ok": false, "why": "ده السائب في القمح."}, {"t": "Tilletia caries", "ok": false, "why": "ده المغطى في القمح."}, {"t": "Puccinia graminis", "ok": false, "why": "ده صدأ الساق، من الأصداء."}], "f": []}, {"n": 6, "q": "الصدأ الأصفر (المخطط) في القمح مسببه", "opts": [{"t": "Puccinia striiformis", "ok": true, "why": "صح — الجدول: الصدأ الأصفر (المخطط) = Puccinia striiformis."}, {"t": "Puccinia graminis tritici", "ok": false, "why": "ده صدأ الساق الأسود."}, {"t": "Puccinia recondita f.sp. tritici", "ok": false, "why": "ده الصدأ البرتقالي (صدأ الأوراق)."}, {"t": "Puccinia porri", "ok": false, "why": "ده صدأ الثوم والبصل."}], "f": []}, {"n": 7, "q": "صدأ الورد مسببه", "opts": [{"t": "Phragmidium mucronatum", "ok": true, "why": "صح — الجدول: صدأ الورد = Phragmidium mucronatum."}, {"t": "Puccinia porri", "ok": false, "why": "ده صدأ الثوم والبصل."}, {"t": "Uromyces betae", "ok": false, "why": "ده صدأ البنجر."}, {"t": "Melampsora lini", "ok": false, "why": "ده صدأ الكتان."}], "f": []}, {"n": 8, "q": "العفن الأبيض في البصل مسببه", "opts": [{"t": "Sclerotium cepivorum", "ok": true, "why": "صح — الجدول: العفن الأبيض في البصل = Sclerotium cepivorum."}, {"t": "Sclerotium rolfsii", "ok": false, "why": "ده عفن جذور بنجر السكر."}, {"t": "Aspergillus niger", "ok": false, "why": "ده العفن الأسود في البصل."}, {"t": "Peronospora destructor", "ok": false, "why": "ده البياض الزغبي في البصل."}], "f": []}, {"n": 9, "q": "خناق القطن مسببه", "opts": [{"t": "Rhizoctonia solani", "ok": true, "why": "صح — الجدول: خناق القطن = Rhizoctonia solani، من الديوتيروميسيتس."}, {"t": "Fusarium oxysporum f.sp. vasinfectum", "ok": false, "why": "ده الذبول الفيوزارمي في القطن."}, {"t": "Sclerotium rolfsii", "ok": false, "why": "ده عفن جذور بنجر السكر."}, {"t": "Xanthomonas malvacerum", "ok": false, "why": "ده التبقع الزاوي في القطن، وده بكتيريا."}], "f": []}, {"n": 10, "q": "التبقع البني في الأرز مسببه", "opts": [{"t": "Helminthosporium oryzae", "ok": true, "why": "صح — الجدول: التبقع البني في الأرز = Helminthosporium oryzae."}, {"t": "Piricularia oryzae", "ok": false, "why": "ده لفحة الأرز."}, {"t": "Cercospora beticola", "ok": false, "why": "ده التبقع السركسبوري في البنجر."}, {"t": "Alternaria solani", "ok": false, "why": "ده الندوة المبكرة في البطاطس والطماطم."}], "f": []}, {"n": 11, "q": "الفطر Melampsora lini بيسبب", "opts": [{"t": "صدأ الكتان", "ok": true, "why": "صح — الجدول: صدأ الكتان = Melampsora lini."}, {"t": "صدأ الورد", "ok": false, "why": "ده Phragmidium mucronatum."}, {"t": "صدأ البنجر", "ok": false, "why": "ده Uromyces betae."}, {"t": "صدأ الفول", "ok": false, "why": "ده Uromyces faba."}], "f": []}, {"n": 12, "q": "الفطر Graphiola phoenicis بيسبب", "opts": [{"t": "التفحم الكاذب في النخيل", "ok": true, "why": "صح — الجدول: التفحم الكاذب في النخيل = Graphiola phoenicis."}, {"t": "التفحم الكاذب في الأرز", "ok": false, "why": "ده Ustilaginoidea virens، ومسجل أسكوميسيتس."}, {"t": "التفحم الحبي في الذرة", "ok": false, "why": "ده Sphacelotheca sorghi."}, {"t": "التفحم اللوائي في القمح", "ok": false, "why": "ده Urocystis agropyri."}], "f": []}, {"n": 13, "q": "الفطر Ustilago nuda بيسبب", "opts": [{"t": "التفحم السائب في الشعير", "ok": true, "why": "صح — الجدول: السائب في الشعير = Ustilago nuda، والسائب في القمح = Ustilago tritici."}, {"t": "التفحم السائب في القمح", "ok": false, "why": "ده Ustilago tritici."}, {"t": "التفحم العادي للذرة", "ok": false, "why": "ده Ustilago maydis."}, {"t": "التفحم المغطى في القمح", "ok": false, "why": "ده Tilletia caries."}], "f": []}, {"n": 14, "q": "الفطر Aspergillus niger بيسبب", "opts": [{"t": "العفن الأسود في البصل", "ok": true, "why": "صح — الجدول: العفن الأسود في البصل = Aspergillus niger، ومسجل أسكوميسيتس."}, {"t": "العفن الأزرق والأخضر في الموالح", "ok": false, "why": "ده Penicillium."}, {"t": "العفن الهبابي", "ok": false, "why": "ده Capnodium sp."}, {"t": "عفن الرشح في الشليك", "ok": false, "why": "ده Rizopus stolonifer، وده زيجوميسيتس."}], "f": []}, {"n": 15, "q": "أي مسبب من دول مسجل في الجدول تحت Oomycetes؟", "opts": [{"t": "Phytophthora infestans", "ok": true, "why": "صح — البيضية: ميسليوم غير مقسم وجراثيم هدبية."}, {"t": "Rhizopus stolonifer", "ok": false, "why": "ده زيجوميسيتس."}, {"t": "Venturia inaequalis", "ok": false, "why": "ده أسكوميسيتس."}, {"t": "Botrytis fabae", "ok": false, "why": "ده ديوتيروميسيتس."}], "f": []}, {"n": 16, "q": "أي مسبب من دول مسجل تحت Zygomycetes؟", "opts": [{"t": "Rizopus stolonifer", "ok": true, "why": "صح — الجدول مكتوب فيه Rizopus stolonifer (القياسي Rhizopus)، وزيها Choanephora."}, {"t": "Pythium debaryanum", "ok": false, "why": "ده بيضية Oomycetes."}, {"t": "Taphrina deformans", "ok": false, "why": "ده أسكوميسيتس."}, {"t": "Rhizoctonia solani", "ok": false, "why": "ده ديوتيروميسيتس."}], "f": []}, {"n": 17, "q": "أي مسبب من دول الجدول حاططه تحت Ascomycetes مع إن اسمه تفحم؟", "opts": [{"t": "Ustilaginoidea virens", "ok": true, "why": "صح — التفحم الكاذب في الأرز مسجل أسكوميسيتس في الجدول، ودي من الحاجات اللي بيلعب عليها."}, {"t": "Ustilago maydis", "ok": false, "why": "ده بازيديوميسيتس، التفحم العادي للذرة."}, {"t": "Sphacelotheca sorghi", "ok": false, "why": "ده بازيديوميسيتس، التفحم الحبي."}, {"t": "Puccinia graminis", "ok": false, "why": "ده بازيديوميسيتس، صدأ الساق."}], "f": []}, {"n": 18, "q": "أي مسبب بياض دقيقي حاططه الجدول تحت Deuteromycetes؟", "opts": [{"t": "Oidium mangiferae", "ok": true, "why": "صح — البياض الدقيقي في المانجو مسجل ديوتيروميسيتس، والباقي أسكوميسيتس."}, {"t": "Uncinula necator", "ok": false, "why": "ده البياض الدقيقي في العنب، أسكوميسيتس."}, {"t": "Erysiphe betae", "ok": false, "why": "ده البياض الدقيقي في بنجر السكر، أسكوميسيتس."}, {"t": "Podosphaera leucotricha", "ok": false, "why": "ده البياض الدقيقي في التفاح، أسكوميسيتس."}], "f": []}, {"n": 19, "q": "العفن البني في البطاطس مسببه", "opts": [{"t": "Pseudomonas solanacearum", "ok": true, "why": "صح — الجدول بيقول Pseudomonas solanacearum، وهو اللي تمشي عليه."}, {"t": "Erwinia carotovora var carotovora", "ok": false, "why": "ده العفن الطري في البطاطس."}, {"t": "Streptomyces scabies", "ok": false, "why": "ده الجرب العادي في البطاطس."}, {"t": "Phytophthora infestans", "ok": false, "why": "ده اللفحة المتأخرة، وده فطر مش بكتيريا."}], "f": []}, {"n": 20, "q": "الذبول الوعائي في القرعيات مسببه", "opts": [{"t": "Erwinia tracheiphila", "ok": true, "why": "صح — الجدول: الذبول الوعائي في القرعيات = Erwinia tracheiphila."}, {"t": "Pseudomonas solanacearum", "ok": false, "why": "ده العفن البني في البطاطس."}, {"t": "Xanthomonas campestris", "ok": false, "why": "ده العفن الأسود في الصليبيات."}, {"t": "Pseudomonas savastoni", "ok": false, "why": "ده تعقد أفرع الزيتون."}], "f": []}, {"n": 21, "q": "اللفحة النارية في التفاح والكمثرى مسببها", "opts": [{"t": "Erwinia amylovora", "ok": true, "why": "صح — الجدول: اللفحة النارية = Erwinia amylovora."}, {"t": "Erwinia mangifera", "ok": false, "why": "دي لفحة أوراق المانجو البكتيرية."}, {"t": "Agrobacterium tumefaciens", "ok": false, "why": "ده التدرن التاجي."}, {"t": "Erwinia carotovora", "ok": false, "why": "ده العفن الطري."}], "f": []}, {"n": 22, "q": "التبقع الزاوي في القطن مسببه", "opts": [{"t": "Xanthomonas malvacerum", "ok": true, "why": "صح — الجدول مكتوب فيه Xanthomonas malvacerum (القياسي malvacearum)."}, {"t": "Xanthomonas campestris", "ok": false, "why": "ده العفن الأسود في الصليبيات."}, {"t": "Pseudomonas solanacearum", "ok": false, "why": "ده العفن البني في البطاطس."}, {"t": "Rhizoctonia solani", "ok": false, "why": "ده خناق القطن، وده فطر."}], "f": []}, {"n": 23, "q": "الجرب العادي في البطاطس مسببه", "opts": [{"t": "Streptomyces scabies", "ok": true, "why": "صح — الجدول: الجرب العادي = Streptomyces scabies، وده أكتينوميسيت."}, {"t": "Erwinia carotovora var carotovora", "ok": false, "why": "ده العفن الطري في البطاطس."}, {"t": "Pseudomonas solanacearum", "ok": false, "why": "ده العفن البني في البطاطس."}, {"t": "Sclerotium rolfsii", "ok": false, "why": "ده عفن جذور بنجر السكر، وده فطر."}], "f": []}, {"n": 24, "q": "نيماتودا حويصلات بنجر السكر اسمها", "opts": [{"t": "Heterodera schachtii", "ok": true, "why": "صح — الجدول: حويصلات بنجر السكر = Heterodera schachtii."}, {"t": "Meloidogyne incognita", "ok": false, "why": "دي نيماتودا تعقد الجذور."}, {"t": "Aphelenchoides besseyi", "ok": false, "why": "دي ابيضاض القمة في الأرز."}, {"t": "Tylenchulus semipenetrans", "ok": false, "why": "دي نيماتودا الموالح، ومش في الجدول."}], "f": []}, {"n": 25, "q": "نيماتودا ابيضاض القمة في الأرز اسمها", "opts": [{"t": "Aphelenchoides besseyi", "ok": true, "why": "صح — الجدول: ابيضاض القمة في الأرز = Aphelenchoides besseyi."}, {"t": "Heterodera schachtii", "ok": false, "why": "دي حويصلات بنجر السكر."}, {"t": "Meloidogyne incognita", "ok": false, "why": "دي تعقد الجذور."}, {"t": "Ditylenchus dipsaci", "ok": false, "why": "ده نيماتودا الساق، ومش في الجدول."}], "f": []}, {"n": 26, "q": "الهالوك اللي بيصيب الفول اسمه العلمي", "opts": [{"t": "Orobanche crenata", "ok": true, "why": "صح — الجدول: الهالوك (هالوك الفول) = Orobanche crenata، ونبات زهري متطفل."}, {"t": "Cuscuta planiflora", "ok": false, "why": "دي الحامول، وحامول البرسيم."}, {"t": "Striga hermonthica", "ok": false, "why": "دي الهالوك بتاع الذرة، ومش في الجدول."}, {"t": "Viscum album", "ok": false, "why": "ده الهدال، ومش في الجدول."}], "f": []}, {"n": 27, "q": "عفن الطرف الزهري في الفلفل والطماطم سببه", "opts": [{"t": "نقص عنصر الكالسيوم", "ok": true, "why": "صح — الجدول: عفن الطرف الزهري = نقص الكالسيوم، مرض فسيولوجي مش ميكروبي."}, {"t": "نقص البوتاسيوم", "ok": false, "why": "البوتاسيوم بيعمل بقع صدئية وتقزم."}, {"t": "نقص الحديد", "ok": false, "why": "الحديد بيعمل شحوب واصفرار بين العروق في الجيرية."}, {"t": "الندوة المبكرة", "ok": false, "why": "دي مرض فطري من Alternaria solani."}], "f": []}, {"n": 28, "q": "تصمغ أشجار الحلويات سببه", "opts": [{"t": "ارتفاع مستوى الماء الأرضي وسوء الصرف", "ok": true, "why": "صح — الجدول: تصمغ الحلويات = ارتفاع الماء الأرضي وسوء الصرف، فسيولوجي."}, {"t": "تعرض الدرنات للشمس قبل الحصاد", "ok": false, "why": "ده اخضرار درنات البطاطس."}, {"t": "التعطيش ثم الري الغزير", "ok": false, "why": "ده تشقق الثمار."}, {"t": "نقص الكالسيوم", "ok": false, "why": "ده عفن الطرف الزهري."}], "f": []}, {"n": 29, "q": "موزيك الخس مسببه", "opts": [{"t": "Lettuce mosaic virus (LMV)", "ok": true, "why": "صح — الجدول: موزيك الخس = LMV."}, {"t": "Cucumber mosaic virus (CMV)", "ok": false, "why": "ده موزيك القرعيات."}, {"t": "Tomato mosaic virus (TMV)", "ok": false, "why": "ده موزيك الطماطم."}, {"t": "Broad bean stain virus (BBSV)", "ok": false, "why": "ده فيروس صبغ الفول."}], "f": []}, {"n": 30, "q": "فيروس صبغ الفول (موزيك الفول) هو", "opts": [{"t": "Broad bean stain virus (BBSV)", "ok": true, "why": "صح — الجدول: فيروس صبغ الفول = BBSV."}, {"t": "Fig mosaic virus (FMV)", "ok": false, "why": "ده موزيك التين."}, {"t": "Lettuce mosaic virus (LMV)", "ok": false, "why": "ده موزيك الخس."}, {"t": "Tomato mosaic virus (TMV)", "ok": false, "why": "ده موزيك الطماطم."}], "f": []}];
+var KEY='table.30.v1';
+var st={order:Q.map(function(_,i){return i;}),marks:{},cursor:0,filter:'all'};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.order&&p.order.length===Q.length){st.order=p.order;}if(p&&p.marks){st.marks=p.marks;}if(p&&typeof p.cursor==='number'){st.cursor=p.cursor;}if(p&&p.filter){st.filter=p.filter;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function counts(){var k=0,w=0;for(var n in st.marks){if(st.marks[n]==='known')k++;else if(st.marks[n]==='wrong')w++;}return{k:k,w:w,d:Q.length-k-w};}
+function list(){var b=st.order.map(function(i){return Q[i];}).filter(Boolean);if(st.filter==='wrong')return b.filter(function(q){return st.marks[q.n]==='wrong';});if(st.filter==='flag')return b.filter(function(q){return q.f&&q.f.length;});return b;}
+var pick=null,revealed=false;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function render(){
+  var c=counts();
+  document.getElementById('counts').innerHTML='<span><b>'+c.k+'</b> عرفتها</span><span><b>'+c.w+'</b> غلطت</span><span><b>'+c.d+'</b> متبقي</span>';
+  var f=document.getElementById('filters');f.innerHTML='';
+  [['all','الكل'],['wrong','اللي غلطت فيه'],['flag','للمراجعة']].forEach(function(p){
+    var b=el('button','chip'+(st.filter===p[0]?' on':''),p[1]);b.type='button';
+    b.onclick=function(){st.filter=p[0];st.cursor=0;pick=null;revealed=false;save();render();};f.appendChild(b);
+  });
+  var L=list(),card=document.getElementById('card');card.innerHTML='';
+  if(st.cursor>L.length-1)st.cursor=Math.max(0,L.length-1);
+  if(!L.length){card.appendChild(el('p','empty','لسه ما علّمتش ولا سؤال غلط في الفلتر ده.'));
+    var bk=el('button','chip','رجّعني لكل الأسئلة');bk.type='button';bk.onclick=function(){st.filter='all';st.cursor=0;save();render();};card.appendChild(bk);return;}
+  var q=L[st.cursor];
+  card.appendChild(el('p','progress','سؤال '+(st.cursor+1)+' من '+L.length));
+  var head=el('div','qhead');head.appendChild(el('span','num',String(q.n)));
+  (q.f||[]).forEach(function(t){head.appendChild(el('span','badge',t));});
+  if(st.marks[q.n])head.appendChild(el('span','tag '+(st.marks[q.n]==='known'?'ok':'bad'),st.marks[q.n]==='known'?'عرفتها':'غلطت'));
+  card.appendChild(head);
+  card.appendChild(el('p','qtext',q.q));
+  var opts=el('div','opts');
+  q.opts.forEach(function(op,i){
+    var cls='opt';
+    if(pick===i)cls+=' pick';
+    if(revealed){cls+=op.ok?' right':' wrong';}
+    var b=el('button',cls);b.type='button';
+    b.appendChild(el('span','t',op.t));
+    if(revealed)b.appendChild(el('span','why',op.why));
+    b.onclick=function(){if(!revealed){pick=i;render();}};
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+  if(!revealed){var rv=el('button','main','اعرض الإجابة');rv.type='button';rv.onclick=function(){revealed=true;render();};card.appendChild(rv);}
+  else{var mk=el('div','marks');
+    var k=el('button','mark ok','عرفتها');k.type='button';k.onclick=function(){mark('known');};
+    var w=el('button','mark bad','غلطت');w.type='button';w.onclick=function(){mark('wrong');};
+    mk.appendChild(k);mk.appendChild(w);card.appendChild(mk);}
+  var nav=el('div','nav');
+  var pv=el('button','chip','السابق');pv.type='button';pv.disabled=st.cursor===0;
+  pv.onclick=function(){if(st.cursor>0){st.cursor--;pick=null;revealed=false;save();render();}};
+  var nx=el('button','chip','التالي');nx.type='button';nx.disabled=st.cursor>=L.length-1;
+  nx.onclick=function(){if(st.cursor<L.length-1){st.cursor++;pick=null;revealed=false;save();render();}};
+  nav.appendChild(pv);nav.appendChild(nx);card.appendChild(nav);
+}
+function mark(m){var L=list();var q=L[st.cursor];if(!q)return;st.marks[q.n]=m;if(st.cursor<L.length-1)st.cursor++;pick=null;revealed=false;save();render();}
+document.getElementById('shuffle').onclick=function(){var a=Q.map(function(_,i){return i;});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}st.order=a;st.cursor=0;st.filter='all';pick=null;revealed=false;save();render();};
+document.getElementById('reset').onclick=function(){st.order=Q.map(function(_,i){return i;});st.marks={};st.cursor=0;st.filter='all';pick=null;revealed=false;save();render();};
+render();
+</script>
+</body>
+</html>
