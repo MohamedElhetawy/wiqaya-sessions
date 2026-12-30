@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختصارات الفيروسات: 25 سؤال</title>
+<style>
+:root{--ink:#231f1c;--ink2:#6b635c;--hair:#e2dcd4;--page:#faf7f2;--ok:#1b6b3d;--bad:#8d2323;--flag:#8a5a12}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 12px;line-height:1.6}
+.bar{display:flex;flex-direction:column;gap:9px;padding-bottom:12px;border-bottom:1px solid var(--hair);margin-bottom:16px}
+.counts{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.counts b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.chip:disabled{opacity:.4}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.num{font-size:13px;color:var(--ink2);border:1px solid var(--hair);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(190,120,20,.14);color:var(--flag)}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px}
+.tag.ok{background:rgba(30,130,70,.14);color:var(--ok)}
+.tag.bad{background:rgba(170,40,40,.14);color:var(--bad)}
+.qtext{font-size:17px;line-height:1.8;margin:0 0 14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.optwrap{display:flex;flex-direction:column;gap:5px}
+.opt{text-align:right;width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;cursor:pointer}
+.opt.pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.right{border-color:var(--ok);background:rgba(30,130,70,.10)}
+.opt.wrong{border-color:var(--bad);background:rgba(170,40,40,.10)}
+.why{font-size:14px;line-height:1.7;color:var(--ink2);margin:0;padding:0 6px}
+.why b{color:var(--ink)}
+.why.ok b{color:var(--ok)}
+.why.bad b{color:var(--bad)}
+.main{width:100%;min-height:54px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--page);font:inherit;font-size:16px;cursor:pointer}
+.answer{padding:14px;border-radius:12px;background:rgba(127,127,127,.08)}
+.aline{margin:0 0 8px;font-size:16px}
+.reason{margin:0;font-size:15px;line-height:1.75;color:var(--ink2)}
+.marks{display:flex;gap:10px;margin-top:12px}
+.mark{flex:1;min-height:50px;border-radius:12px;font:inherit;font-size:16px;cursor:pointer;background:transparent;border:1px solid var(--hair)}
+.mark.ok{border-color:var(--ok);color:var(--ok)}
+.mark.bad{border-color:var(--bad);color:var(--bad)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.empty{padding:24px 0;color:var(--ink2);font-size:15px}
+.foot{margin-top:26px;font-size:12px;color:var(--ink2);line-height:1.7;border-top:1px solid var(--hair);padding-top:12px}
+.progress{font-size:13px;color:var(--ink2);margin-bottom:6px}
+@media (max-width:400px){.wrap{padding:12px 11px 36px}h1{font-size:20px}.qtext{font-size:16px}.opt{font-size:15px;padding:11px 12px}.why{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>اختصارات الفيروسات: 25 سؤال</h1>
+  <p class="sub">الاختصار ← اسم الفيروس والمرض، والمرض ← الاختصار، وفك الحروف، وأزواج الفخ. من جدول الدكتور وفصول المصادر (S13/S14)، واللي مش فيهم معلّم عليه.</p>
+  <div class="bar">
+    <div class="counts" id="counts"></div>
+    <div class="chips" id="filters"></div>
+    <div class="chips">
+      <button class="chip" id="shuffle" type="button">خلط</button>
+      <button class="chip" id="reset" type="button">من الأول</button>
+    </div>
+  </div>
+  <div id="card"></div>
+  <p class="foot">المصدر: جدول الدكتور (TMV, CMV, LMV, BBSV, FMV) وفصول S13/S14 (PVX, PVY, PLRV, TYLCV, SCMV وأمراض القصب والموز والموالح والعنب). الأسئلة المعلّمة «مش في المصادر» معلومة عامة مش من مادتك — زي ToMV وTSWV وZYMV وWMV وCGMMV وبعض الاختصارات، متعتمدش عليها في الامتحان قبل ما تتأكد من الدكتور.</p>
+</div>
+<script>
+var Q = [{"n":1,"q":"أي زوج (اختصار — المرض) مطابق لجدول الدكتور؟","opts":["LMV — موزيك القرعيات","CMV — موزيك الخس","TMV — موزيك الطماطم","FMV — موزيك الفول"],"ai":2,"a":"TMV — موزيك الطماطم","r":"الجدول: TMV موزيك الطماطم، CMV موزيك القرعيات، LMV موزيك الخس، BBSV صبغ الفول، FMV موزيك التين. كل الاختيارات التانية فيها الاختصار الصح على المرض الغلط.","why":["LMV في الجدول موزيك الخس، مش موزيك القرعيات.","CMV في الجدول موزيك القرعيات، مش موزيك الخس.","مطابق للجدول. ملاحظة: في التسمية القياسية TMV = Tobacco Mosaic Virus (فيروس موزيك الدخان)، وموزيك الطماطم في المراجع الدولية بيتكتب ToMV — بس هنا اعتمد الجدول: TMV هو موزيك الطماطم.","FMV في الجدول موزيك التين. موزيك الفول في الجدول اسمه BBSV."]},{"n":2,"q":"BBSV في جدول الدكتور معناه:","opts":["موزيك التين","موزيك الطماطم","موزيك الخس","فيروس صبغ الفول (موزيك الفول)"],"ai":3,"a":"فيروس صبغ الفول (موزيك الفول)","r":"الجدول بيسجل BBSV على إنه فيروس صبغ الفول (موزيك الفول). BBSV = Broad Bean Stain Virus، وbroad bean هو الفول.","why":["موزيك التين اختصاره FMV.","موزيك الطماطم في الجدول اختصاره TMV.","موزيك الخس اختصاره LMV.","صح: ده نص الجدول، والاختصار بيفك لـ Broad Bean Stain Virus، و«broad bean» = الفول."]},{"n":3,"q":"FMV بتفك لإيه، وإيه المرض اللي جدول الدكتور بيسجله عليها؟","opts":["Fig Mosaic Virus — موزيك التين","Fig Mosaic Vector — ناقل موزيك التين","Fig Mottle Virus — موزيك التين","Faba Mosaic Virus — موزيك الفول"],"ai":0,"a":"Fig Mosaic Virus — موزيك التين","r":"Fig = التين، Mosaic = التبرقش، V = فيروس. وموزيك الفول في الجدول اسمه BBSV (Broad Bean Stain Virus)، فمتخلطش بين Fig وFaba.","why":["صح: Fig = التين، والجدول بيسجل FMV على موزيك التين.","V = Virus مش Vector.","Mottle مش Mosaic؛ الاسم في الجدول Mosaic.","Faba = الفول، والجدول بيسجل موزيك الفول باسم BBSV مش FMV."]},{"n":4,"q":"PVX مسبب أنهي مرض؟","opts":["التفاف أوراق البطاطس","تبرقش أوراق البطاطس","تجعد أوراق البطاطس (الراجوز)","موزيك قصب السكر"],"ai":1,"a":"تبرقش أوراق البطاطس","r":"PVX = بوتاتو فيرس إكس (سولانم فيرس إكس)، والمصدر بيسميه تبرقش أوراق البطاطس: موزيك خفيف ما بيبانش إلا في ضوء الشمس، وبيتنقل بالعصير وآلات التقطيع، ومش بالحشرات، والنقص 10 لـ30%.","why":["الالتفاف هو PLRV، وميزته شكل المعلقة والكالوس في اللحاء.","صح: إكس هو التبرقش، والنقص اللي بيسببه أقل بكتير من واي.","التجعد (الراجوز) هو PVY، وميزته شكل النخلة.","موزيك القصب اختصاره SCMV."]},{"n":5,"q":"PVY مسبب أنهي مرض، وإيه أهم علامة عليه؟","opts":["تبرقش البطاطس، والموزيك بيبان في ضوء الشمس","موزيك القصب، والأشرطة حوالين العروق","تجعد أوراق البطاطس، والنبات بياخد شكل النخلة (بالم شيب)","التفاف البطاطس، والأوراق بتاخد شكل المعلقة"],"ai":2,"a":"تجعد أوراق البطاطس، والنبات بياخد شكل النخلة (بالم شيب)","r":"PVY = بوتاتو فيرس واي (سولانم فيرس واي). الأوراق السفلية بتجف وتموت وتتدلى من غير ما تنفصل، فالنبات ياخد شكل النخلة، والنقص أكتر من 50% في مصر، والناقل من الخوخ الأخضر في ثواني.","why":["ده وصف إكس (PVX)، والنقص بتاعه 10 لـ30%.","ده وصف SCMV في القصب.","صح: شكل النخلة هو أهم مظهر دال على واي، والنقص أكتر من 50%.","ده وصف PLRV (الالتفاف)."]},{"n":6,"q":"PLRV معناه إيه، وإيه اللي بيميزه عن باقي فيروسات البطاطس؟","opts":["بوتاتو ليف رول فيرس، والتفاف الأوراق نتيجة الكالوس في اللحاء فيتسمى بوتاتو فلوم نكروزس","بوتاتو فيرس إكس، والتبرقش الخفيف","سولانم فيرس 1، وموزيك القصب","بوتاتو فيرس واي، وشكل النخلة"],"ai":0,"a":"بوتاتو ليف رول فيرس، والتفاف الأوراق نتيجة الكالوس في اللحاء فيتسمى بوتاتو فلوم نكروزس","r":"المصدر: PLRV = بوتاتو ليف رول فيرس (سولانم فيرس 14)، لا ينتقل ميكانيكيا بالعصارة لكن بالمن وخصوصا من الخوخ الأخضر، ومن الفيروسات الباقية، ويعتقد البعض أنه بروباجيتيف. والكشف في الدرنات بصبغة الريزوسين الأزرق لأن الكالوس بيتلون بالأزرق.","why":["صح: الالتفاف سببه الكالوس في اللحاء، والاسم التاني للمرض بوتاتو فلوم نكروزس.","إكس اختصاره PVX ومرضه التبرقش.","سولانم فيرس 14 هو نفس PLRV؛ و«سولانم فيرس 1» مش موجود في المصدر، وموزيك القصب SCMV.","واي اختصاره PVY ومرضه التجعد."]},{"n":7,"q":"مرض «التفاف أوراق البطاطس» مسببه أي اختصار؟","opts":["PVY","PVX","TYLCV","PLRV"],"ai":3,"a":"PLRV","r":"ده السؤال بالعكس: من المرض للاختصار. التفاف البطاطس = PLRV، والناقل من الخوخ الأخضر، ومحتاج تغذية طويلة (فيروس باقي).","why":["PVY هو التجعد.","PVX هو التبرقش.","TYLCV هو التفاف أوراق الطماطم — نفس الاسم تقريبا على محصول تاني، وده الفخ.","صح: PLRV هو التفاف الأوراق في البطاطس."]},{"n":8,"q":"مرض «تجعد أوراق البطاطس (الراجوز)» مسببه أي اختصار؟","opts":["PVX","PVY","SCMV","PLRV"],"ai":1,"a":"PVY","r":"التجعد = PVY، وأخطر من التبرقش في التأثير على المحصول رغم إنه التاني في الانتشار.","why":["إكس هو التبرقش، والنقص 10 لـ30%.","صح: واي هو التجعد، والنقص أكتر من 50%.","SCMV في القصب مش في البطاطس.","PLRV هو الالتفاف."]},{"n":9,"q":"مرض «تبرقش أوراق البطاطس» مسببه أي اختصار، وإيه اللي بيميز انتقاله؟","opts":["TMV، وبيتنقل بالبذرة والتلامس","PVX، وبيتنقل بالعصير وآلات تقطيع التقاوي ومش بالحشرات","PVY، وبيتنقل بالمن في ثواني","PLRV، وبيتنقل بالمن في تغذية طويلة"],"ai":1,"a":"PVX، وبيتنقل بالعصير وآلات تقطيع التقاوي ومش بالحشرات","r":"المصدر: إكس بيتنقل بسهولة بالعصير، وبينتشر في الحقل بتلامس النباتات بالرياح أو العمليات الزراعية، ومش بيتنقل بالحشرات، وبيتنقل بآلات تقطيع التقاوي.","why":["TMV مش فيروس بطاطس في المصدر، ومرضه موزيك الطماطم في الجدول.","صح: ده اللي بيفرق إكس عن واي والتفاف، الاتنين التانيين بيتنقلوا بالمن.","واي بيتنقل بالمن، لكن مرضه التجعد مش التبرقش.","التفاف بيتنقل بالمن، ومرضه الالتفاف."]},{"n":10,"q":"أي فيروس من دول بيتنقل بالذبابة البيضاء (بيميزيا تاباسي)؟","opts":["TYLCV — التفاف أوراق الطماطم","PLRV — التفاف البطاطس","TMV — موزيك الطماطم","PVX — تبرقش البطاطس"],"ai":0,"a":"TYLCV — التفاف أوراق الطماطم","r":"المصدر (S14): فيروس التفاف أوراق الطماطم لا ينتقل ميكانيكيا ولا بالمن، بل بالذبابة البيضاء اللي بتنتشر بشدة في موسم الزراعة الصيفي، والنقص لا يقل عن 80%.","why":["صح: TYLCV هو الوحيد هنا اللي ناقله الذبابة البيضاء، والنقص لا يقل عن 80%.","PLRV بيتنقل بالمن، مش بالذبابة البيضاء.","TMV بيتنقل بالتلامس والعصير ومش بالحشرات.","PVX بيتنقل بالعصير وآلات التقطيع ومش بالحشرات."]},{"n":11,"q":"في القصب، سكارم فيرس 4 (SCMV-4) هو فيروس إيه؟","opts":["التورد، وتجمع الأوراق في حزمة","الموزيك، وبيميزه خطوط خضراء أو صفراء على الأوراق الحديثة","تقزم الخلفة، وبيميزه انسداد أوعية الخشب أسفل العقد","التخطيط، وبيميزه أشرطة ضيقة حول عروق الورقة"],"ai":3,"a":"التخطيط، وبيميزه أشرطة ضيقة حول عروق الورقة","r":"المصدر: موزيك القصب = شوجر كين موزيك فيرس (سكارم فيرس 1)، والتخطيط = سكارم فيرس 4. والتخطيط أكتر انتشارا من الموزيك، وأشرطته 1 لـ2 ملليمتر حول العروق وتفضل واضحة مع العمر.","why":["التورد في الموز، مش في القصب.","الموزيك هو سكارم فيرس 1، وعلامته الخطوط على الأوراق الحديثة.","تقزم الخلفة فيروس تاني خالص (شوجر كين راتون ستنتنج)، وعلامته تشريحية.","صح: سكارم فيرس 4 هو التخطيط، والأشرطة الضيقة حوالين العروق هي علامته."]},{"n":12,"q":"BBTV = فيروس تورد القمة في الموز، وناقله حشرة من الموز. إيه اسم الحشرة ومدد التغذية؟","opts":["مايزس بيرسيكي: ثواني لاكتساب الفيروس ودقائق للنقل","بيميزيا تاباسي: ساعات لاكتساب الفيروس","بنتالونيا نيجرونيرفوزا: تصل لـ13 ساعة لاكتساب الفيروس، و1.5 لـ2 ساعة على الأقل على النبات السليم للنقل","زيفينيمي إندكس: نيماتودا في التربة"],"ai":2,"a":"بنتالونيا نيجرونيرفوزا: تصل لـ13 ساعة لاكتساب الفيروس، و1.5 لـ2 ساعة على الأقل على النبات السليم للنقل","r":"المصدر (S14 ص195). أعراض تورد القمة: خطوط خضراء غامقة على طول عروق الأوراق تبدأ من القاعدة وعلى السطح السفلي، وتتجمع الأوراق في حزمة بعد أسابيع من الإصابة.","why":["مايزس بيرسيكي ناقلة PVY في البطاطس، بتغذية ثواني.","بيميزيا تاباسي ناقلة TYLCV في الطماطم.","صح: 13 ساعة للاكتساب و1.5 لـ2 ساعة للنقل، وده اللي بيفسر بطء انتشاره مقارنة بواي.","زيفينيمي إندكس نيماتودا ناقلة GFLV في العنب."],"f":["الاختصار مش في المصادر"]},{"n":13,"q":"GFLV = فيروس الورقة المروحية في العنب. إزاي بيتنقل؟","opts":["بالتطعيم بس","بالذبابة البيضاء","بالبذور والتقاوي","بالنيماتودا، وتحديدا زيفينيمي إندكس، وبتفضل محتفظة بالقدرة على العدوى 8 لـ10 شهور"],"ai":3,"a":"بالنيماتودا، وتحديدا زيفينيمي إندكس، وبتفضل محتفظة بالقدرة على العدوى 8 لـ10 شهور","r":"المصدر (S13 ص175): هيويت وآخرون سنة 1958 أثبتوا إن فيروس الورقة المروحية في العنب ما بيتنقلش من المصاب للسليم إلا عند إضافة النيماتودا زيفينيمي إندكس، والحيوانات الخمسة الناقلة هي لونجيدورس وتريكودورس وزيفينيمي وباراتريكودورس وبارالونجيدورس.","why":["التطعيم مسار انتقال تاني (زي معظم فيروسات الموالح)، لكن GFLV مثال النيماتودا في المصدر.","الذبابة البيضاء ناقلة TYLCV، مش GFLV.","البذور مسار تالت مختلف، ومش مسار GFLV المذكور.","صح: النيماتودا زيفينيمي إندكس، واحتفاظ 8 لـ10 شهور، ومفيش دليل على انتقاله من جيل لجيل."],"f":["الاختصار مش في المصادر"]},{"n":14,"q":"CTV = فيروس التدهور السريع (تريستيزا) في الموالح. إيه وضع مصر منه؟","opts":["ظهر سنة 1930 وانتشاره بقى عاما زي القوباء","مش ظهر في مصر خالص","ظهر سنة 1958 في محطة أبحاث القناطر الخيرية على ليمون ونارنج مستوردين، ومفيش دليل حتى الآن على انتشاره طبيعيا في مصر","وباء عام في كل مزارع الموالح المصرية"],"ai":2,"a":"ظهر سنة 1958 في محطة أبحاث القناطر الخيرية على ليمون ونارنج مستوردين، ومفيش دليل حتى الآن على انتشاره طبيعيا في مصر","r":"المصدر (S14 ص193). والخطر إن أصل النارنج اللي بتطعم عليه معظم أشجار البرتقال واليوسفي في مصر لا يقاوم الفيروس، فلازم الاحتياط والتجارب على أصول مقاومة. خد بالك: اللي ظهر سنة 1930 وانتشاره عام هو القوباء، مش التدهور السريع.","why":["الـ1930 والانتشار العام دول بتوع القوباء (سيترس بسوروسيس فيرس).","ظهر فعلا سنة 1958، والظهور مسجل في المصدر.","صح: 1958، القناطر الخيرية، ليمون ونارنج مستوردين، ومن غير دليل على انتشار طبيعي.","المصدر بيقول العكس: مفيش ما يشير لانتشاره طبيعيا."],"f":["الاختصار مش في المصادر"]},{"n":15,"q":"تدهور أشجار الكمثرى: بيتسبب عن فيروس؟","opts":["لا، بيتسبب عن ميكوبلازما، وبيتنقل بالتطعيم ونوع من نطاطات الأوراق","أيوه، وهو نفس فيروس التدهور السريع في الموالح","لا، ده اضطراب فسيولوجي بحت","أيوه، وهو فيروس الورقة المروحية"],"ai":0,"a":"لا، بيتسبب عن ميكوبلازما، وبيتنقل بالتطعيم ونوع من نطاطات الأوراق","r":"المصدر (S12 ص169): تدهور الكمثرى ميكوبلازما، وأكثره على أصل الكميونس (بيروس كوميونس) الأكثر شيوعا في مصر، وبيتنقل بالتطعيم ونوع من نطاطات الأوراق (بسبلا بيريكولا)، والمكافحة تتراسيكلين 100 ملليجرام للتر بالحقن. فمتحطش «تدهور» و«فيروس» في نفس السلة.","why":["صح: التدهور في الكمثرى ميكوبلازما مش فيروس، وده الفرق اللي بيلخبط.","التدهور السريع (تريستيزا) في الموالح، ومسببه فيروس CTV — مرض مختلف تماما.","المصدر بيقول ميكوبلازما صريح، مش اضطراب فسيولوجي (مع إن المصدر بيذكر إن أعراض عوامل فسيولوجية بتختلط بأعراضه).","فيروس الورقة المروحية في العنب، ومبيصيبش الكمثرى في المصدر."]},{"n":16,"q":"BCMV = الموزيك العادي في الفاصوليا. إيه اللي بيميزه؟","opts":["بيتنقل بالذبابة البيضاء بس","بيتنقل بالبذرة بنسبة 30 لـ50%، والمصابة مبكرا بتدي نسبة أعلى من المتأخرة","مش بيتنقل بالبذرة خالص","بيصيب البسلة ومش بيصيب الفول"],"ai":1,"a":"بيتنقل بالبذرة بنسبة 30 لـ50%، والمصابة مبكرا بتدي نسبة أعلى من المتأخرة","r":"المصدر (S14 ص186): فيزولس فيرس 1، بيتنقل ميكانيكيا بالعصارة وبالمن خصوصا من الخوخ الأخضر، وبالبذور بنسبة 30 لـ50%. وBCMV بتفك لـ Bean Common Mosaic Virus: bean = الفاصوليا، common mosaic = التبرقش العادي.","why":["الناقل المن (خصوصا من الخوخ الأخضر) والعصارة، مش الذبابة البيضاء.","صح: النسبة دي من المصدر، ومعاها إن الإصابة المبكرة بتدي نسبة بذور مصابة أعلى.","العكس: الانتقال بالبذور بنسبة كبيرة هو اللي بيخلي مصدر الإصابة موجود باستمرار في البقول.","المصدر بيقول إنه يصيب في مصر الفاصوليا واللوبيا والفول، ولا يصيب البسلة."]},{"n":17,"q":"BYMV = الموزيك الأصفر في الفاصوليا. إيه الفرق بينه وبين BCMV؟","opts":["الاتنين نفس الفيروس بس على صنف مختلف","BYMV بيصيب البطاطس وBCMV الفاصوليا","BYMV بيتنقل بالبذرة وBCMV لأ","BYMV مابيتنقلش بالبذرة وأعراضه بتزداد في أواخر عمر النبات، بعكس BCMV"],"ai":3,"a":"BYMV مابيتنقلش بالبذرة وأعراضه بتزداد في أواخر عمر النبات، بعكس BCMV","r":"المصدر (S14 ص188): BYMV (فيزولس فيرس 2) بيتنقل ميكانيكيا وبالمن ولا ينتقل بالبذرة، وبيصيب الفاصوليا والبسلة وفول الصويا، وعلى عكس التبرقش العادي أعراضه مابتضعفش في أواخر عمر النبات بل بتزداد.","why":["فيروسين مختلفين، وأرقامهم في المصدر 1 و2.","الاتنين في الفاصوليا؛ البطاطس ليها فيروساتها (PVX/PVY/PLRV).","معكوس: BCMV هو اللي بيتنقل بالبذرة 30 لـ50%.","صح: ده الفرق المزدوج: البذرة (لأ) وزيادة الأعراض مع العمر."]},{"n":18,"q":"لو شفت اختصار آخره V، تعرف تفككه إزاي؟","opts":["آخر حرف V = فيروس، وأول جزء = العائل، والجزء اللي في النص = العرض، فـ TMV = Tobacco Mosaic Virus","الرقم أو الحرف الأخير بيدل على المحصول، والحروف على العرض","الحروف كلها بترمز لاسم العالم اللي اكتشف الفيروس","الحروف بتترتب أبجديا على اسم المرض بالعربي"],"ai":0,"a":"آخر حرف V = فيروس، وأول جزء = العائل، والجزء اللي في النص = العرض، فـ TMV = Tobacco Mosaic Virus","r":"ده اللي بيخليك تفك اختصار أول مرة تشوفه: Tobacco (عائل: الدخان) + Mosaic (عرض: التبرقش) + V (فيروس). ونفس القاعدة على PLRV = Potato Leaf Roll Virus، وTYLCV = Tomato Yellow Leaf Curl Virus، وGFLV = Grapevine Fanleaf Virus.","why":["صح: القاعدة عائل + عرض + V، وبتشتغل على أغلب الاختصارات.","الترتيب عائل ثم عرض ثم V، مش رقم للمحصول.","الحروف مش أسماء علما، وفي حالة X وY في PVX وPVY الحروف مجرد تمييز بين فيروسات نفس العائل.","الاختصارات إنجليزية ومش مرتبة أبجديا على الاسم العربي."]},{"n":19,"q":"TMV وCMV الاتنين موزيك، وإيه الفرق العملي بينهم؟","opts":["الاتنين بيتنقلوا بالذبابة البيضاء","TMV بيتنقل بالتلامس والعصير ومش بالحشرات، وCMV بيتنقل بالعصارة وبالمن","TMV بيصيب القرعيات بس، وCMV الطماطم بس","TMV بيتنقل بالبذرة بس، وCMV بالتربة"],"ai":1,"a":"TMV بيتنقل بالتلامس والعصير ومش بالحشرات، وCMV بيتنقل بالعصارة وبالمن","r":"من المصدر: موزيك الطماطم (TMV في الجدول) ينتقل بسهولة تامة بالتلامس والعصير ولا ينتقل بالحشرات، ويظل عالقا بسطح البذور. وموزيك الخيار (CMV) ينتقل ميكانيكيا بالعصارة وبالمن، وبعض سلالاته بالبذور.","why":["الذبابة البيضاء ناقلة TYLCV، مش TMV ولا CMV.","صح: ده الفرق اللي بيسألوا عليه عمليا — TMV من غير حشرات، CMV معاه من.","TMV في الطماطم والفلفل وبعض نباتات الزينة، وCMV في القرعيات وغيرها كتير.","TMV على سطح البذرة (انتقال خارجي) مش جواها، وCMV مش فيروسات تربة."]},{"n":20,"q":"PLRV بتفك لإيه بالحروف؟","opts":["Potato Late Rot Virus","Pepper Leaf Roll Virus","Potato Leaf Roll Virus","Potato Leaf Rust Virus"],"ai":2,"a":"Potato Leaf Roll Virus","r":"Potato (البطاطس) + Leaf Roll (التفاف الأوراق) + Virus. والمرض في المصدر اسمه التفاف أوراق البطاطس، وبيتنقل بالمن مش بالعصارة.","why":["rot = عفن، ومفيش فيروس باسم ده في المصدر؛ العفن الطري في البطاطس بكتيري (إروينيا كاروتوفورا).","العائل غلط: الفيروس في البطاطس مش الفلفل.","صح: التفاف = leaf roll، والعائل البطاطس.","rust = صدأ، والصدأ فطري مش فيروسي."]},{"n":21,"q":"TYLCV بتفك لإيه، وإيه اللي بيميز المرض؟","opts":["Tobacco Yellow Leaf Curl Virus، وبيتنقل بالمن","Tomato Yellow Leaf Spot Virus، ونقص المحصول 10%","Tomato Yellows Leaf Chlorosis Virus، وبيتنقل بالتطعيم","Tomato Yellow Leaf Curl Virus، ونقص المحصول لا يقل عن 80% وبيتنقل بالذبابة البيضاء"],"ai":3,"a":"Tomato Yellow Leaf Curl Virus، ونقص المحصول لا يقل عن 80% وبيتنقل بالذبابة البيضاء","r":"المصدر (S14 ص189): التفاف أوراق الطماطم، مسببه فيروس الأصفرار (توميتو يلو ليف فيرس)، لا ينتقل ميكانيكيا ولا بالمن بل بالذبابة البيضاء بيميزيا تاباسي، والنقص لا يقل عن 80%، وبيظهر بكثرة في العروة الصيفية.","why":["العائل الدخان مش الطماطم، والناقل الذبابة البيضاء مش المن.","العرض في المصدر التفاف (curl) مش بقع (spot)، والنقص أعلى بكتير.","العرض مش كلوروسيس، والنقل بالذبابة البيضاء مش بالتطعيم.","صح: العائل الطماطم، والعرض اصفرار والتفاف أوراق، والنقص لا يقل عن 80%."]},{"n":22,"q":"إيه الفرق بين TMV وToMV؟","opts":["TMV = Tobacco Mosaic Virus (الدخان)، وToMV = Tomato Mosaic Virus (الطماطم)، والاتنين قريبين جدا لكن مش نفس الفيروس، والجدول بيسجل موزيك الطماطم تحت TMV","الاتنين نفس الفيروس بالظبط والاسمين مترادفين","ToMV اختصار لـ Tomato Mottle Virus","TMV للطماطم وToMV للدخان"],"ai":0,"a":"TMV = Tobacco Mosaic Virus (الدخان)، وToMV = Tomato Mosaic Virus (الطماطم)، والاتنين قريبين جدا لكن مش نفس الفيروس، والجدول بيسجل موزيك الطماطم تحت TMV","r":"في التسمية الدولية، موزيك الدخان = TMV وموزيك الطماطم = ToMV، والاتنين من نفس العائلة (Tobamovirus) وأعراضهم متشابهة وانتقالهم بالتلامس. لكن امتحانك على جدول الدكتور، والجدول بيحط TMV على موزيك الطماطم، فجاوب بيه.","why":["صح: الفرق موجود في التسمية الدولية، والجدول بيلغي الفرق ده لصالح TMV على موزيك الطماطم.","مش مترادفين في التسمية الدولية، رغم إن الفرق بينهم عمليا صغير.","M = Mosaic مش Mottle.","معكوس: TMV للدخان وToMV للطماطم."],"f":["مش في المصادر"]},{"n":23,"q":"TSWV بتفك لإيه، ومين ناقله؟","opts":["Tomato Severe Wilt Virus، وبيتنقل بالنيماتودا","Tomato Spotted Wilt Virus، وبيتنقل بالذبابة البيضاء","Tomato Spotted Wilt Virus، وبيتنقل بالتربس","Tobacco Spotted Wilt Virus، وبيتنقل بالمن"],"ai":2,"a":"Tomato Spotted Wilt Virus، وبيتنقل بالتربس","r":"TSWV = Tomato Spotted Wilt Virus، ومن أهم فيروسات الطماطم في العالم، وناقله التربس. مش موجود في فصول المصدر اللي معاك ولا في جدول الدكتور، فاعتبره معلومات عامة مش سؤال امتحان.","why":["الاسم مش Severe، والنيماتودا ناقلة GFLV مش TSWV.","الذبابة البيضاء ناقلة TYLCV في مادة المصدر، والتربس هو ناقل TSWV.","صح: spotted wilt = الذبول المتبقع، والعائل الطماطم، والناقل التربس.","العائل الطماطم مش الدخان، والناقل التربس مش المن."],"f":["مش في المصادر"]},{"n":24,"q":"ZYMV بتفك لإيه، وWMV بتفك لإيه؟","opts":["Zea Yellow Mosaic Virus وWater Melon Mottle Virus","Zucchini Yellow Mosaic Virus وWatermelon Mosaic Virus، والاتنين في القرعيات وبيتنقلوا بالمن","Zucchini Yellows Virus وWild Melon Virus","Zucchini Yellow Mottle Virus وWheat Mosaic Virus"],"ai":1,"a":"Zucchini Yellow Mosaic Virus وWatermelon Mosaic Virus، والاتنين في القرعيات وبيتنقلوا بالمن","r":"الاتنين فيروسات موزيك في القرعيات بتتنقل بالمن زي CMV، وبيتفصلوا بالأعراض والسلالات. مش موجودين في المصادر اللي معاك، فخدهم كمعرفة عامة بس.","why":["Zea = الذرة، والاسم مش كده.","صح: Zucchini (الكوسة) + Yellow Mosaic، وWatermelon (البطيخ) + Mosaic، والاتنين بالمن.","الأسماء مختصرة غلط؛ M = Mosaic.","Mottle مش Mosaic، وWheat (القمح) مش من عوائلهم."],"f":["مش في المصادر"]},{"n":25,"q":"CGMMV بتفك لإيه؟","opts":["Cucurbit Green Mottle Mosaic Virus","Cucumber Green Mosaic Mottle Virus","Cucumber Grey Mottle Mosaic Virus","Cucumber Green Mottle Mosaic Virus"],"ai":3,"a":"Cucumber Green Mottle Mosaic Virus","r":"Cucumber (الخيار) + Green (أخضر) + Mottle (تنقيط) + Mosaic (تبرقش) + Virus. من فيروسات القرعيات، وبيتنقل بالتلامس والبذور. مش في المصادر اللي معاك.","why":["العائل في الاسم Cucumber (الخيار) مش Cucurbit.","ترتيب الكلمات مقلوب (Mosaic Mottle)، والاسم الرسمي Green Mottle Mosaic.","Green مش Grey.","صح: ترتيب الكلمات في الاسم الرسمي Green Mottle Mosaic."],"f":["مش في المصادر"]}];
+var KEY='wiqaya.abbr.v1';
+var st = {order: Q.map(function(_,i){return i;}), marks:{}, cursor:0, filter:'all'};
+try{var raw=localStorage.getItem(KEY); if(raw){var p=JSON.parse(raw); if(p&&p.order&&p.order.length===Q.length){st.order=p.order;} if(p&&p.marks){st.marks=p.marks;} if(p&&typeof p.cursor==='number'){st.cursor=p.cursor;} if(p&&p.filter){st.filter=p.filter;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function counts(){var k=0,w=0;for(var n in st.marks){if(st.marks[n]==='known')k++;else if(st.marks[n]==='wrong')w++;}return {k:k,w:w,d:Q.length-k-w};}
+function list(){var base=st.order.map(function(i){return Q[i];}).filter(Boolean);if(st.filter==='wrong')return base.filter(function(q){return st.marks[q.n]==='wrong';});if(st.filter==='flag')return base.filter(function(q){return q.f&&q.f.length;});return base;}
+var pick=null, revealed=false;
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function render(){
+  var c=counts();
+  document.getElementById('counts').innerHTML='<span><b>'+c.k+'</b> عرفتها</span><span><b>'+c.w+'</b> غلطت</span><span><b>'+c.d+'</b> متبقي</span>';
+  var f=document.getElementById('filters'); f.innerHTML='';
+  [['all','الكل'],['wrong','اللي غلطت فيه'],['flag','للمراجعة']].forEach(function(p){
+    var b=el('button','chip'+(st.filter===p[0]?' on':''),p[1]); b.type='button';
+    b.onclick=function(){st.filter=p[0];st.cursor=0;pick=null;revealed=false;save();render();};
+    f.appendChild(b);
+  });
+  var L=list(); var card=document.getElementById('card'); card.innerHTML='';
+  if(st.cursor>L.length-1)st.cursor=Math.max(0,L.length-1);
+  if(!L.length){
+    card.appendChild(el('p','empty','لسه ما علّمتش ولا سؤال غلط في الفلتر ده.'));
+    var back=el('button','chip','رجّعني لكل الأسئلة'); back.type='button';
+    back.onclick=function(){st.filter='all';st.cursor=0;save();render();};
+    card.appendChild(back); return;
+  }
+  var q=L[st.cursor];
+  card.appendChild(el('p','progress','سؤال '+(st.cursor+1)+' من '+L.length));
+  var head=el('div','qhead');
+  head.appendChild(el('span','num',String(q.n)));
+  (q.f||[]).forEach(function(t){head.appendChild(el('span','badge',t));});
+  if(st.marks[q.n])head.appendChild(el('span','tag '+(st.marks[q.n]==='known'?'ok':'bad'),st.marks[q.n]==='known'?'عرفتها':'غلطت'));
+  card.appendChild(head);
+  card.appendChild(el('p','qtext',q.q));
+  var opts=el('div','opts');
+  q.opts.forEach(function(o,i){
+    var wrap=el('div','optwrap');
+    var cls='opt';
+    if(pick===i)cls+=' pick';
+    if(revealed&&q.ai===i)cls+=' right';
+    if(revealed&&pick===i&&q.ai!==i)cls+=' wrong';
+    var b=el('button',cls,o); b.type='button';
+    b.onclick=function(){if(!revealed){pick=i;render();}};
+    wrap.appendChild(b);
+    if(revealed&&q.why&&q.why[i]){
+      var w=el('p','why '+(q.ai===i?'ok':'bad'));
+      var lead=el('b',null,q.ai===i?'ليه صح: ':'ليه غلط: ');
+      w.appendChild(lead); w.appendChild(document.createTextNode(q.why[i]));
+      wrap.appendChild(w);
+    }
+    opts.appendChild(wrap);
+  });
+  card.appendChild(opts);
+  if(!revealed){
+    var rv=el('button','main','اعرض الإجابة'); rv.type='button';
+    rv.onclick=function(){revealed=true;render();};
+    card.appendChild(rv);
+  }else{
+    var a=el('div','answer');
+    var al=el('p','aline'); al.innerHTML='الإجابة: <b></b>'; al.querySelector('b').textContent=q.a; a.appendChild(al);
+    if(q.r)a.appendChild(el('p','reason',q.r));
+    var mk=el('div','marks');
+    var k=el('button','mark ok','عرفتها'); k.type='button';
+    k.onclick=function(){mark('known');};
+    var w2=el('button','mark bad','غلطت'); w2.type='button';
+    w2.onclick=function(){mark('wrong');};
+    mk.appendChild(k); mk.appendChild(w2); a.appendChild(mk);
+    card.appendChild(a);
+  }
+  var nav=el('div','nav');
+  var pv=el('button','chip','السابق'); pv.type='button'; pv.disabled=st.cursor===0;
+  pv.onclick=function(){if(st.cursor>0){st.cursor--;pick=null;revealed=false;save();render();}};
+  var nx=el('button','chip','التالي'); nx.type='button'; nx.disabled=st.cursor>=L.length-1;
+  nx.onclick=function(){if(st.cursor<L.length-1){st.cursor++;pick=null;revealed=false;save();render();}};
+  nav.appendChild(pv); nav.appendChild(nx); card.appendChild(nav);
+}
+function mark(m){var L=list();var q=L[st.cursor];if(!q)return;st.marks[q.n]=m;if(st.cursor<L.length-1)st.cursor++;pick=null;revealed=false;save();render();}
+document.getElementById('shuffle').onclick=function(){var a=Q.map(function(_,i){return i;});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}st.order=a;st.cursor=0;st.filter='all';pick=null;revealed=false;save();render();};
+document.getElementById('reset').onclick=function(){st.order=Q.map(function(_,i){return i;});st.marks={};st.cursor=0;st.filter='all';pick=null;revealed=false;save();render();};
+render();
+</script>
+</body>
+</html>
